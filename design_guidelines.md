@@ -1,13 +1,13 @@
 # DealerDelight Design Guidelines
 
 ## Design Approach
-**Reference-Based SaaS Landing Page** - Drawing inspiration from high-converting SaaS platforms like Stripe, Linear, and Shopify. Focus on clear value proposition, trust-building elements, and conversion optimization with prominent CTAs throughout the experience.
+**Product-Led SaaS Landing Page** - Modern SaaS platform inspired by Shopify, Stripe, and Notion. Focus on product demonstration, instant trial access, social proof, and self-service conversion. Emphasize "try it now" over "contact us".
 
 ## Core Design Principles
-1. **Conversion-First**: Every section should guide toward lead capture
-2. **Professional Trust**: Establish credibility through polished design
-3. **Clarity Over Cleverness**: Direct messaging, no jargon
-4. **Progressive Disclosure**: Build case section by section
+1. **Product-First**: Lead with product visuals and functionality, not marketing speak
+2. **Instant Access**: Emphasize "Start Free Trial" over "Contact Sales"
+3. **Social Proof**: Customer logos, metrics, and testimonials front and center
+4. **Visual Hierarchy**: Use gradient text, depth, and modern effects for impact
 
 ## Color Palette
 

@@ -1,0 +1,154 @@
+# DealerDelight - Auto Dealership SaaS Platform
+
+## Overview
+
+DealerDelight is a modern SaaS platform designed for auto dealerships, providing an all-in-one solution for website management, inventory display, and customer relationship management. The platform follows a product-led growth model with emphasis on instant trial access, beautiful templates, and self-service conversion.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Technology Stack:**
+- React 18 with TypeScript for type-safe component development
+- Vite as the build tool and development server
+- Wouter for lightweight client-side routing
+- TanStack React Query for server state management
+- React Hook Form with Zod for form validation and schema enforcement
+
+**UI Component System:**
+- Shadcn/ui component library (New York style variant) with Radix UI primitives
+- Tailwind CSS for styling with custom design tokens
+- Custom theming system supporting light/dark modes with CSS variables
+- Responsive design with mobile-first breakpoints
+
+**Design System:**
+- Product-first SaaS landing page approach inspired by modern platforms (Shopify, Stripe, Notion)
+- Custom color palette with primary blue, vibrant orange accents, and carefully calibrated neutral grays
+- Typography using Inter (body) and Poppins (headings) from Google Fonts CDN
+- Consistent spacing primitives and component elevation states (hover-elevate, active-elevate-2)
+
+### Backend Architecture
+
+**Server Framework:**
+- Express.js with TypeScript running on Node.js
+- ESM module system throughout the codebase
+- Custom middleware for request logging and error handling
+- Development/production environment configuration
+
+**Development Setup:**
+- Vite integration in development mode with HMR (Hot Module Replacement)
+- Custom runtime error overlay for development
+- Static file serving in production mode
+- Replit-specific development tools (cartographer, dev banner) conditionally loaded
+
+**API Structure:**
+- RESTful API design with routes prefixed under `/api`
+- Centralized route registration through `registerRoutes` function
+- Storage interface pattern for data access abstraction
+- In-memory storage implementation (MemStorage) as default with interface for future database implementations
+
+### Data Storage Solutions
+
+**Database Configuration:**
+- Drizzle ORM configured for PostgreSQL
+- Neon serverless PostgreSQL as the target database provider
+- Schema-first approach with TypeScript type inference
+- Migration system using Drizzle Kit
+
+**Current Schema:**
+- Users table: Authentication and user management with UUID primary keys
+- Leads table: Customer inquiry and contact form submissions
+- Zod schemas for runtime validation aligned with database schema
+
+**Storage Pattern:**
+- IStorage interface defining CRUD operations
+- MemStorage class providing in-memory implementation for development
+- Designed for easy swap to database-backed storage (PostgreSQL via Drizzle ORM)
+
+### Authentication and Authorization
+
+**Current State:**
+- Basic user schema with username/password fields defined
+- No active authentication implementation in routes
+- Prepared for session-based authentication (connect-pg-simple installed for PostgreSQL session store)
+- Query client configured with 401 handling strategies
+
+### Component Architecture
+
+**Page Structure:**
+- Home page: Marketing landing page with multiple sections (hero, social proof, features, pricing, etc.)
+- Demo page: Interactive template previews with vehicle inventory displays
+- Not Found page: 404 error handling
+
+**Reusable Components:**
+- Section-based component organization (HeroSection, PricingSection, etc.)
+- Form components with success states (ContactForm, SignupSection)
+- Template showcase components (DemoTemplates with variant support)
+- Full shadcn/ui component library for UI primitives
+
+**State Management:**
+- Form state managed through React Hook Form
+- Server state via TanStack React Query
+- Local component state with React hooks
+- Toast notifications for user feedback
+
+## External Dependencies
+
+### Third-Party Services
+
+**Fonts & Assets:**
+- Google Fonts CDN for Inter and Poppins typefaces
+- Unsplash for stock photography (car images, testimonials)
+- Local asset storage in `attached_assets` directory for generated images
+
+**UI Libraries:**
+- Radix UI component primitives (30+ components including dialog, dropdown, accordion, etc.)
+- Embla Carousel for image carousels
+- Lucide React for icon system
+- Vaul for drawer components
+
+**Database & ORM:**
+- Neon Serverless PostgreSQL for production database
+- Drizzle ORM for database queries and migrations
+- Connect-pg-simple for PostgreSQL session storage
+
+**Form Management:**
+- React Hook Form for form state
+- Zod for schema validation
+- @hookform/resolvers for Zod integration
+
+**Development Tools:**
+- Replit-specific plugins (vite-plugin-runtime-error-modal, cartographer, dev-banner)
+- ESBuild for production server bundling
+- TypeScript for type checking
+
+**Styling & Utilities:**
+- Tailwind CSS with PostCSS and Autoprefixer
+- class-variance-authority for component variants
+- clsx and tailwind-merge for className management
+- date-fns for date formatting
+
+### API Integrations
+
+**Current State:**
+- No external API integrations implemented
+- Mock data used for vehicle inventory displays
+- Form submissions logged to console (TODO: remove mock functionality)
+- Prepared infrastructure for future API endpoints
+
+### Build & Deployment
+
+**Scripts:**
+- `dev`: Development server with tsx for TypeScript execution
+- `build`: Vite build for client + ESBuild bundle for server
+- `start`: Production server startup
+- `db:push`: Drizzle schema push to database
+
+**Output Structure:**
+- Client build output: `dist/public`
+- Server build output: `dist/index.js`
+- Migrations: `migrations` directory

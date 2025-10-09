@@ -14,67 +14,77 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
+  /* Gradient Colors */
+  --gradient-start: 220 85% 60%;
+  --gradient-end: 260 75% 65%;
+  
   --background: 0 0% 100%;
 
-  --foreground: 215 25% 20%;
+  --foreground: 220 40% 15%;
 
-  --border: 215 20% 88%;
+  --border: 220 25% 88%;
 
-  --card: 210 20% 98%;
+  --card: 220 30% 97%;
 
-  --card-foreground: 215 25% 20%;
+  --card-foreground: 220 40% 15%;
 
-  --card-border: 215 20% 92%;
+  --card-border: 220 25% 90%;
 
-  --sidebar: 210 15% 96%;
+  --sidebar: 220 25% 96%;
 
-  --sidebar-foreground: 215 25% 20%;
+  --sidebar-foreground: 220 40% 15%;
 
-  --sidebar-border: 215 20% 90%;
+  --sidebar-border: 220 25% 90%;
 
-  --sidebar-primary: 215 60% 50%;
+  --sidebar-primary: 220 85% 60%;
 
   --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: 210 15% 92%;
+  --sidebar-accent: 220 25% 92%;
 
-  --sidebar-accent-foreground: 215 25% 20%;
+  --sidebar-accent-foreground: 220 40% 15%;
 
-  --sidebar-ring: 215 60% 50%;
+  --sidebar-ring: 220 85% 60%;
 
-  --popover: 210 15% 96%;
+  --popover: 220 25% 96%;
 
-  --popover-foreground: 215 25% 20%;
+  --popover-foreground: 220 40% 15%;
 
-  --popover-border: 215 20% 88%;
+  --popover-border: 220 25% 88%;
 
-  --primary: 215 60% 50%;
+  --primary: 220 85% 60%;
 
   --primary-foreground: 0 0% 100%;
+  
+  --primary-purple: 260 75% 65%;
 
-  --secondary: 210 15% 92%;
+  --secondary: 220 25% 92%;
 
-  --secondary-foreground: 215 25% 20%;
+  --secondary-foreground: 220 40% 15%;
 
-  --muted: 210 15% 94%;
+  --muted: 220 25% 94%;
 
-  --muted-foreground: 215 15% 45%;
+  --muted-foreground: 220 15% 55%;
 
-  --accent: 215 70% 55%;
+  --accent: 190 85% 55%;
 
   --accent-foreground: 0 0% 100%;
+  
+  --accent-purple: 280 70% 60%;
+  
+  --success: 145 65% 50%;
 
   --destructive: 0 84% 48%;
 
   --destructive-foreground: 0 0% 98%;
 
-  --input: 215 20% 75%;
-  --ring: 215 60% 50%;
-  --chart-1: 215 70% 50%;
-  --chart-2: 215 60% 60%;
-  --chart-3: 190 60% 50%;
-  --chart-4: 280 55% 55%;
-  --chart-5: 340 60% 50%;
+  --input: 220 25% 75%;
+  --ring: 220 85% 60%;
+  --chart-1: 220 85% 60%;
+  --chart-2: 190 85% 55%;
+  --chart-3: 260 75% 65%;
+  --chart-4: 280 70% 60%;
+  --chart-5: 145 65% 50%;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: Georgia, serif;
@@ -133,67 +143,77 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 215 28% 10%;
+  /* Gradient Colors */
+  --gradient-start: 220 80% 70%;
+  --gradient-end: 260 70% 75%;
+  
+  --background: 220 40% 8%;
 
-  --foreground: 215 15% 95%;
+  --foreground: 220 20% 95%;
 
-  --border: 215 20% 22%;
+  --border: 220 25% 20%;
 
-  --card: 215 25% 14%;
+  --card: 220 35% 12%;
 
-  --card-foreground: 215 15% 95%;
+  --card-foreground: 220 20% 95%;
 
-  --card-border: 215 20% 20%;
+  --card-border: 220 25% 18%;
 
-  --sidebar: 215 26% 12%;
+  --sidebar: 220 35% 10%;
 
-  --sidebar-foreground: 215 15% 95%;
+  --sidebar-foreground: 220 20% 95%;
 
-  --sidebar-border: 215 20% 18%;
+  --sidebar-border: 220 25% 16%;
 
-  --sidebar-primary: 215 70% 65%;
+  --sidebar-primary: 220 80% 70%;
 
-  --sidebar-primary-foreground: 215 28% 10%;
+  --sidebar-primary-foreground: 220 40% 8%;
 
-  --sidebar-accent: 215 22% 18%;
+  --sidebar-accent: 220 30% 16%;
 
-  --sidebar-accent-foreground: 215 15% 95%;
+  --sidebar-accent-foreground: 220 20% 95%;
 
-  --sidebar-ring: 215 70% 65%;
+  --sidebar-ring: 220 80% 70%;
 
-  --popover: 215 25% 16%;
+  --popover: 220 35% 14%;
 
-  --popover-foreground: 215 15% 95%;
+  --popover-foreground: 220 20% 95%;
 
-  --popover-border: 215 20% 24%;
+  --popover-border: 220 25% 22%;
 
-  --primary: 215 70% 65%;
+  --primary: 220 80% 70%;
 
-  --primary-foreground: 215 28% 10%;
+  --primary-foreground: 220 40% 8%;
+  
+  --primary-purple: 260 70% 75%;
 
-  --secondary: 215 22% 20%;
+  --secondary: 220 30% 18%;
 
-  --secondary-foreground: 215 15% 95%;
+  --secondary-foreground: 220 20% 95%;
 
-  --muted: 215 22% 18%;
+  --muted: 220 30% 16%;
 
-  --muted-foreground: 215 10% 70%;
+  --muted-foreground: 220 10% 65%;
 
-  --accent: 215 70% 60%;
+  --accent: 190 75% 65%;
 
-  --accent-foreground: 215 28% 10%;
+  --accent-foreground: 220 40% 8%;
+  
+  --accent-purple: 280 65% 70%;
+  
+  --success: 145 60% 60%;
 
   --destructive: 0 72% 52%;
 
   --destructive-foreground: 0 0% 98%;
 
-  --input: 215 20% 40%;
-  --ring: 215 70% 65%;
-  --chart-1: 215 75% 70%;
-  --chart-2: 215 65% 75%;
-  --chart-3: 190 65% 60%;
-  --chart-4: 280 60% 70%;
-  --chart-5: 340 65% 65%;
+  --input: 220 25% 40%;
+  --ring: 220 80% 70%;
+  --chart-1: 220 80% 70%;
+  --chart-2: 190 75% 65%;
+  --chart-3: 260 70% 75%;
+  --chart-4: 280 65% 70%;
+  --chart-5: 145 60% 60%;
 
   --shadow-2xs: 0px 1px 2px 0px hsl(215 25% 5% / 0.30);
   --shadow-xs: 0px 1px 3px 0px hsl(215 25% 5% / 0.40);
@@ -324,5 +344,47 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
+  }
+  
+  /* Gradient Text Utilities - Stripe-inspired */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[hsl(var(--gradient-start))] to-[hsl(var(--gradient-end))] bg-clip-text text-transparent;
+  }
+  
+  .gradient-text-blue-purple {
+    @apply bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--primary-purple))] bg-clip-text text-transparent;
+  }
+  
+  .gradient-text-cyan-blue {
+    @apply bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(var(--primary))] bg-clip-text text-transparent;
+  }
+  
+  /* Gradient Background Utilities */
+  .gradient-bg {
+    @apply bg-gradient-to-br from-[hsl(var(--gradient-start))] to-[hsl(var(--gradient-end))];
+  }
+  
+  .gradient-bg-subtle {
+    @apply bg-gradient-to-br from-[hsl(var(--primary))]/5 to-[hsl(var(--primary-purple))]/5;
+  }
+  
+  .gradient-bg-section {
+    @apply bg-gradient-to-br from-[hsl(var(--primary))]/10 to-[hsl(var(--primary-purple))]/10;
+  }
+  
+  /* Gradient Border Utilities */
+  .gradient-border {
+    @apply relative;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 -z-10 rounded-[inherit] p-[2px];
+    background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
   }
 }

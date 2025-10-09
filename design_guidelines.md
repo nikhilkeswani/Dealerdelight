@@ -1,135 +1,149 @@
 # DealerDelight Design Guidelines
 
 ## Design Approach
-**Product-Led SaaS Landing Page** - Modern SaaS platform inspired by Shopify, Stripe, and Notion. Focus on product demonstration, instant trial access, social proof, and self-service conversion. Emphasize "try it now" over "contact us".
+**Sales-Led SaaS Platform** - Minimalist, clean design inspired by Apple's aesthetic. Focus on scheduled demos, enterprise credibility, and personal consultation. Emphasize "Book a Demo" over instant trial access.
 
 ## Core Design Principles
-1. **Product-First**: Lead with product visuals and functionality, not marketing speak
-2. **Instant Access**: Emphasize "Start Free Trial" over "Contact Sales"
-3. **Social Proof**: Customer logos, metrics, and testimonials front and center
-4. **Visual Hierarchy**: Use gradient text, depth, and modern effects for impact
+1. **Minimalist First**: Clean white space, subtle accents, refined typography
+2. **Sales-Focused**: Lead capture and demo booking as primary conversion goals
+3. **Enterprise Credibility**: Professional presentation, client success stories, trust indicators
+4. **Visual Restraint**: Remove decorative elements, focus on content and clarity
 
 ## Color Palette
 
 ### Light Mode
-- **Primary Blue**: 215 85% 45% (Professional, trustworthy - buttons, links, accents)
-- **Deep Blue**: 215 90% 35% (Headings, important text, hover states)
-- **Vibrant Orange**: 25 95% 55% (CTAs, highlights, conversion points)
-- **Light Background**: 210 20% 98% (Page background, cards)
-- **Neutral Gray**: 215 15% 25% (Body text)
-- **Border Gray**: 215 15% 88% (Dividers, card borders)
+- **Primary Blue**: 215 60% 50% (Professional, subtle - buttons, links)
+- **Dark Text**: 215 25% 20% (Headings, body text)
+- **Muted Text**: 215 15% 45% (Secondary information)
+- **Background**: 0 0% 100% (Pure white for maximum clarity)
+- **Card Background**: 210 20% 98% (Subtle off-white for cards)
+- **Border**: 215 20% 88% (Very subtle borders)
+- **Accent**: 215 70% 55% (Minimal use for key interactive elements)
 
 ### Dark Mode
-- **Primary Blue**: 215 75% 60%
-- **Deep Blue**: 215 80% 70%
-- **Vibrant Orange**: 25 90% 60%
-- **Dark Background**: 215 25% 8%
-- **Card Background**: 215 20% 12%
-- **Text Light**: 215 10% 90%
-- **Border Dark**: 215 20% 20%
+- **Primary Blue**: 215 70% 65% (Softer blue for dark backgrounds)
+- **Light Text**: 215 15% 95% (High contrast text)
+- **Muted Text**: 215 10% 70% (Secondary text)
+- **Background**: 215 28% 10% (Deep dark background)
+- **Card Background**: 215 25% 14% (Slightly elevated cards)
+- **Border**: 215 20% 22% (Subtle borders)
 
 ## Typography
-- **Primary Font**: 'Inter' from Google Fonts (CDN)
-- **Accent Font**: 'Poppins' for headings (CDN)
+- **Primary Font**: 'Inter' from Google Fonts (CDN) - used for all text
+- **Weight Hierarchy**: Use font weights to create hierarchy instead of different fonts
 
 ### Type Scale
-- **Hero Headline**: text-5xl md:text-6xl lg:text-7xl, font-bold, Poppins
-- **Section Headlines**: text-3xl md:text-4xl lg:text-5xl, font-bold, Poppins
-- **Subsection Titles**: text-xl md:text-2xl, font-semibold, Inter
+- **Hero Headline**: text-5xl md:text-6xl lg:text-7xl, font-semibold (not bold), Inter
+- **Section Headlines**: text-3xl md:text-4xl lg:text-5xl, font-semibold, Inter
+- **Subsection Titles**: text-xl md:text-2xl, font-medium, Inter
 - **Body Text**: text-base md:text-lg, font-normal, Inter, leading-relaxed
-- **Small Text**: text-sm, Inter
+- **Small Text**: text-sm, font-normal, Inter
 
 ## Layout System
-**Spacing Primitives**: Use Tailwind units of 2, 4, 6, 8, 12, 16, 20, 24 consistently
-- **Section Padding**: py-16 md:py-24 lg:py-32
-- **Container**: max-w-7xl mx-auto px-4 md:px-6 lg:px-8
-- **Content Width**: max-w-6xl for full sections, max-w-3xl for text-focused content
-- **Grid Gaps**: gap-6 md:gap-8 lg:gap-12
+**Generous White Space**: Apple-style breathing room between elements
+- **Section Padding**: py-20 md:py-28 lg:py-36 (increased from previous)
+- **Container**: max-w-7xl mx-auto px-6 md:px-8 lg:px-12
+- **Content Width**: max-w-5xl for sections, max-w-2xl for centered text
+- **Grid Gaps**: gap-8 md:gap-12 lg:gap-16 (generous spacing)
 
 ## Component Library
 
 ### Buttons
-- **Primary CTA**: bg-orange, text-white, px-8 py-4, rounded-lg, text-lg font-semibold, shadow-lg, hover:shadow-xl
-- **Secondary CTA**: bg-blue, text-white, px-6 py-3, rounded-lg, font-semibold
-- **Ghost Button** (on images): backdrop-blur-md bg-white/10 border-2 border-white, text-white, px-6 py-3, rounded-lg
+- **Primary CTA**: bg-primary, text-white, px-8 py-4, rounded-lg, font-medium, subtle shadow
+- **Secondary Button**: border-2 border-border, bg-transparent, px-6 py-3, rounded-lg, font-medium
+- **Ghost Button**: No border, subtle hover states only
+- **Note**: NO bright colors, NO gradients, subtle hover elevations only
 
 ### Cards
-- **Template Cards**: Rounded-xl, shadow-lg, border, hover:shadow-2xl transition, overflow-hidden
-- **Feature Cards**: bg-white dark:bg-card-dark, p-8, rounded-2xl, border, shadow-sm
-- **Pricing Card**: border-2 border-blue, rounded-2xl, p-8 md:p-12, shadow-2xl, hover:scale-105 transition
+- **Minimal Cards**: bg-card, very subtle border or no border, rounded-xl, minimal shadow
+- **Feature Cards**: Clean white/card background, p-8, rounded-2xl, border-0 or subtle border
+- **Pricing Card**: Subtle border, rounded-2xl, p-10 md:p-14, minimal shadow
+- **Principle**: Less decoration, more white space
 
 ### Icons
-- Use **Heroicons** via CDN for all UI icons (outline style for features, solid for CTAs)
-- Icon sizes: h-6 w-6 for inline, h-12 w-12 md:h-16 md:w-16 for feature sections
+- Use **Lucide React** icons throughout (outline style for consistency)
+- Icon sizes: h-5 w-5 for inline, h-8 w-8 md:h-10 md:w-10 for features
+- Subtle icon colors matching text hierarchy
 
 ### Forms
-- **Input Fields**: border-2 border-gray, rounded-lg, px-4 py-3, focus:border-blue focus:ring-2 focus:ring-blue/20
-- **Labels**: text-sm font-semibold text-gray mb-2
-- **Submit Button**: Full-width orange CTA style
-- **Form Layout**: Single column on mobile, 2-column grid on md+
+- **Input Fields**: border border-border, rounded-lg, px-4 py-3.5, focus:border-primary focus:ring-1 focus:ring-primary/20
+- **Labels**: text-sm font-medium text-foreground mb-2
+- **Submit Button**: Primary CTA style
+- **Form Layout**: Single column, clean spacing, labels above inputs
+- **Validation**: Subtle error states, no aggressive red colors
 
 ## Section-Specific Design
 
 ### Hero Section
 - **Height**: min-h-screen with flex centering
-- **Background**: Large hero image showing modern car dealership (overlay: bg-gradient-to-b from-black/60 to-black/40)
-- **Layout**: Centered content with headline, subheadline, dual CTAs
-- **CTA Placement**: Primary "Get Started" (orange) + Secondary "Watch Demo" (ghost)
+- **Background**: Large professional image with subtle dark overlay (bg-black/40)
+- **Layout**: Centered content, generous white space
+- **CTA**: Primary "Book My Free Demo" button, NO secondary CTAs cluttering the space
+- **Copy**: Sales-focused messaging about personalized demos
 
-### Problem Section
+### Social Proof Section
+- **Layout**: Horizontal metrics strip or simple 3-column grid
+- **Style**: Minimal, clean numbers with subtle descriptions
+- **Background**: Clean white or very subtle background
+
+### Product Showcase / Features
 - **Layout**: 3-column grid (stack on mobile)
-- **Cards**: Icon + bold title + description, subtle hover animations
-- **Background**: Light background color to differentiate
-
-### Solution Section
-- **Layout**: 3-column feature grid with large icons
-- **Icons**: Circular bg-blue/10 containers, h-16 w-16 icons
-- **Emphasis**: Each feature gets equal visual weight
+- **Cards**: Minimal styling, clean icons, clear hierarchy
+- **Icons**: Subtle, monochrome or primary color only
+- **No gradients**: Simple text, generous spacing
 
 ### Templates Preview
 - **Layout**: 3-column grid with equal-height cards
-- **Images**: Template screenshots (16:10 aspect ratio)
-- **Interaction**: "View Demo" button reveals on hover
-- **Link**: Routes to /demo page
+- **Images**: Clean template screenshots
+- **Cards**: Minimal borders, subtle shadows, generous padding
+- **Buttons**: Understated "View Demo" buttons
 
 ### Pricing Section
-- **Layout**: Centered single card (max-w-md)
-- **Emphasis**: Large price display, checkmark list, prominent CTA
-- **Badge**: "Most Popular" or "Best Value" ribbon (optional accent)
+- **Layout**: Centered single card (max-w-xl)
+- **Style**: Clean, minimal borders, subtle shadows
+- **Price Display**: Large but refined typography
+- **CTA**: "Book My Free Demo" (sales-led, not self-service trial)
 
-### Lead Form Section
-- **Background**: Subtle blue gradient background
-- **Layout**: 2-column on desktop (form left, benefits/testimonial right)
-- **Fields**: Name, Email, Phone (with formatting), Dealership Name, Message (textarea)
-- **Visual**: Form validation states, loading spinner on submit
+### Lead Capture Form
+- **Purpose**: Comprehensive demo booking form
+- **Fields**: Full Name, Work Email, Phone, Dealership Name, Message/Requirements
+- **Layout**: Single column, clean spacing
+- **CTA**: "Book My Free Demo" or "Request Demo"
+- **Style**: Minimal, professional, Apple-like simplicity
 
 ### Footer
-- **Layout**: 4-column grid (Company, Product, Resources, Contact) + bottom bar
-- **Style**: Dark background (bg-deep-blue), light text
-- **Social Icons**: Subtle hover animations
+- **Layout**: Clean 4-column grid + bottom bar
+- **Style**: Dark background with light text, subtle styling
+- **Content**: Contact info, links, minimal decoration
 
 ## Images
-- **Hero Image**: Modern, professional car dealership showroom interior or exterior (wide landscape, high-quality)
-- **Template Preview Screenshots**: 3 distinct dealership website designs showing vehicle inventory grids
-- **Position**: Hero as full-width background, templates as contained card images
+- **Hero Image**: Professional dealership environment, subtle overlay
+- **Template Screenshots**: Clean, minimal UI designs
+- **Principle**: High-quality, professionally shot images only
 
 ## Animations
-- **Scroll Animations**: Subtle fade-in on section entry (use Intersection Observer)
-- **Button Hovers**: Scale and shadow changes only
-- **Card Interactions**: Minimal lift on hover
-- **Form**: Smooth validation feedback
-- **Principle**: Enhance, don't distract - all animations under 300ms
+- **Minimal Motion**: Subtle fades only, no excessive animations
+- **Hover States**: Slight elevation or color shift, very subtle
+- **Transitions**: 200ms max, ease-in-out
+- **Principle**: Barely noticeable, enhancing not distracting
 
 ## Accessibility
 - WCAG AA contrast ratios minimum
-- Focus states on all interactive elements (ring-2 ring-offset-2)
-- Form labels properly associated
-- Semantic HTML structure
-- Dark mode maintains readability
+- Focus states on all interactive elements
+- Semantic HTML
+- Dark mode with proper contrast
 
 ## Mobile Optimization
-- Touch-friendly tap targets (min 44x44px)
-- Simplified navigation (hamburger menu)
-- Stacked layouts for grids
-- Larger font sizes for readability
-- Full-width CTAs on mobile
+- Generous touch targets (min 44x44px)
+- Stacked layouts
+- Full-width CTAs
+- Readable typography sizes
+
+## Key Differences from Previous Design
+1. **NO gradients** on text or backgrounds
+2. **NO vibrant orange** - subtle blue accents only
+3. **More white space** - Apple-style breathing room
+4. **Simpler typography** - One font family, weight-based hierarchy
+5. **Minimal decoration** - Remove unnecessary visual elements
+6. **Sales-led CTAs** - "Book Demo" not "Start Trial"
+7. **Comprehensive forms** - Full lead capture, not simplified signup

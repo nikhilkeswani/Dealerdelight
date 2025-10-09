@@ -1,7 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import SocialProofSection from "@/components/SocialProofSection";
-import ProductShowcase from "@/components/ProductShowcase";
-import ProblemSection from "@/components/ProblemSection";
+import PlatformDemo from "@/components/PlatformDemo";
+import ResultsSection from "@/components/ResultsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import TemplatesSection from "@/components/TemplatesSection";
 import PricingSection from "@/components/PricingSection";
@@ -13,8 +13,8 @@ export default function Home() {
     <div className="min-h-screen">
       <HeroSection />
       <SocialProofSection />
-      <ProductShowcase />
-      <ProblemSection />
+      <PlatformDemo />
+      <ResultsSection />
       <TestimonialsSection />
       <TemplatesSection />
       <PricingSection />

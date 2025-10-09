@@ -1,46 +1,57 @@
-import { TrendingUp, Users, DollarSign } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { TrendingUp, Users, DollarSign, Star } from "lucide-react";
 
 const metrics = [
   {
     icon: Users,
     value: "500+",
-    label: "Active Dealerships"
+    label: "Active Dealerships",
+    gradient: "from-primary/20 to-primary-purple/20",
+    iconBg: "from-primary to-primary-purple"
   },
   {
     icon: DollarSign,
     value: "$50M+",
-    label: "In Sales Generated"
+    label: "In Sales Generated",
+    gradient: "from-accent/20 to-primary/20",
+    iconBg: "from-accent to-primary"
   },
   {
-    icon: TrendingUp,
+    icon: Star,
     value: "4.9/5",
-    label: "Customer Rating"
+    label: "Customer Rating",
+    gradient: "from-primary-purple/20 to-accent-purple/20",
+    iconBg: "from-primary-purple to-accent-purple"
   }
 ];
 
 export default function SocialProofSection() {
   return (
-    <section className="py-20 md:py-28 border-b">
+    <section className="py-16 md:py-24 lg:py-32 border-b">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="text-center mb-16">
-          <p className="text-muted-foreground text-sm uppercase tracking-wider font-medium">
+        <div className="text-center mb-12">
+          <p className="text-muted-foreground text-sm uppercase tracking-wider font-semibold">
             Trusted by leading dealerships worldwide
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {metrics.map((metric, index) => (
-            <div key={index} className="text-center" data-testid={`metric-${index}`}>
+            <Card 
+              key={index} 
+              className={`p-8 text-center hover-elevate transition-all bg-gradient-to-br ${metric.gradient} border-2`}
+              data-testid={`metric-${index}`}
+            >
               <div className="flex justify-center mb-6">
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <metric.icon className="h-5 w-5 text-primary" />
+                <div className={`h-16 w-16 rounded-2xl bg-gradient-to-br ${metric.iconBg} flex items-center justify-center shadow-lg`}>
+                  <metric.icon className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <div className="font-heading font-semibold text-4xl md:text-5xl mb-3 text-foreground">
+              <div className="font-bold text-5xl md:text-6xl mb-3 gradient-text-blue-purple">
                 {metric.value}
               </div>
-              <p className="text-muted-foreground text-sm md:text-base">{metric.label}</p>
-            </div>
+              <p className="text-foreground font-medium text-sm md:text-base">{metric.label}</p>
+            </Card>
           ))}
         </div>
       </div>

@@ -43,17 +43,17 @@ export default function SignupSection() {
 
   if (isSubmitted) {
     return (
-      <section id="signup-section" className="py-20 md:py-28 lg:py-36 bg-muted/30">
+      <section id="signup-section" className="py-16 md:py-24 lg:py-32 gradient-bg-subtle">
         <div className="max-w-2xl mx-auto px-6 md:px-8 lg:px-12 text-center">
           <div className="flex justify-center mb-8">
-            <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
-              <CheckCircle className="h-8 w-8 text-primary" />
+            <div className="h-20 w-20 rounded-full bg-gradient-to-br from-primary to-primary-purple flex items-center justify-center shadow-2xl">
+              <CheckCircle className="h-10 w-10 text-white" />
             </div>
           </div>
-          <h3 className="font-heading font-semibold text-3xl md:text-4xl mb-6">
-            Thank You for Your Interest
+          <h3 className="font-bold text-4xl md:text-5xl mb-6 gradient-text-blue-purple">
+            Thank You!
           </h3>
-          <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+          <p className="text-foreground text-lg mb-8 leading-relaxed">
             We've received your demo request. Our team will reach out within 24 hours to schedule a personalized demonstration of DealerDelight.
           </p>
           <p className="text-sm text-muted-foreground">
@@ -65,13 +65,13 @@ export default function SignupSection() {
   }
 
   return (
-    <section id="signup-section" className="py-20 md:py-28 lg:py-36 bg-muted/30">
+    <section id="signup-section" className="py-16 md:py-24 lg:py-32 gradient-bg-subtle">
       <div className="max-w-3xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-12">
-          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
-            Book Your Free Demo
+          <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
+            <span className="gradient-text-blue-purple">Book Your Demo</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
             See how DealerDelight can transform your dealership. Schedule a personalized demonstration with our team.
           </p>
         </div>
@@ -84,12 +84,12 @@ export default function SignupSection() {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium">Full Name</FormLabel>
+                    <FormLabel className="text-sm font-semibold">Full Name</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="John Smith" 
                         {...field} 
-                        className="h-12 text-base"
+                        className="h-12 text-base border-2 focus:border-primary"
                         data-testid="input-full-name"
                       />
                     </FormControl>
@@ -103,13 +103,13 @@ export default function SignupSection() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium">Work Email</FormLabel>
+                    <FormLabel className="text-sm font-semibold">Work Email</FormLabel>
                     <FormControl>
                       <Input 
                         type="email" 
                         placeholder="john@yourdealership.com" 
                         {...field} 
-                        className="h-12 text-base"
+                        className="h-12 text-base border-2 focus:border-primary"
                         data-testid="input-email"
                       />
                     </FormControl>
@@ -123,13 +123,13 @@ export default function SignupSection() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium">Phone Number</FormLabel>
+                    <FormLabel className="text-sm font-semibold">Phone Number</FormLabel>
                     <FormControl>
                       <Input 
                         type="tel" 
                         placeholder="+1 (555) 123-4567" 
                         {...field} 
-                        className="h-12 text-base"
+                        className="h-12 text-base border-2 focus:border-primary"
                         data-testid="input-phone"
                       />
                     </FormControl>
@@ -143,12 +143,12 @@ export default function SignupSection() {
                 name="dealershipName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium">Dealership Name</FormLabel>
+                    <FormLabel className="text-sm font-semibold">Dealership Name</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="Your Dealership Name" 
                         {...field} 
-                        className="h-12 text-base"
+                        className="h-12 text-base border-2 focus:border-primary"
                         data-testid="input-dealership-name"
                       />
                     </FormControl>
@@ -162,12 +162,12 @@ export default function SignupSection() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium">Tell Us About Your Requirements</FormLabel>
+                    <FormLabel className="text-sm font-semibold">Tell Us About Your Requirements</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder="What features are most important to your dealership? How many vehicles do you typically have in inventory?" 
                         {...field} 
-                        className="min-h-32 text-base resize-none"
+                        className="min-h-32 text-base resize-none border-2 focus:border-primary"
                         data-testid="input-message"
                       />
                     </FormControl>
@@ -178,7 +178,7 @@ export default function SignupSection() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-base font-medium"
+                className="w-full gradient-bg text-white py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
                 disabled={isSubmitting}
                 data-testid="button-book-demo"
               >

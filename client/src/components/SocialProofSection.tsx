@@ -20,23 +20,23 @@ const metrics = [
 
 export default function SocialProofSection() {
   return (
-    <section className="py-12 md:py-16 border-b bg-gradient-to-b from-background to-muted/30">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-muted-foreground text-sm uppercase tracking-wide font-semibold mb-6">
+    <section className="py-20 md:py-28 border-b">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
+        <div className="text-center mb-16">
+          <p className="text-muted-foreground text-sm uppercase tracking-wider font-medium">
             Trusted by leading dealerships worldwide
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           {metrics.map((metric, index) => (
             <div key={index} className="text-center" data-testid={`metric-${index}`}>
-              <div className="flex justify-center mb-4">
-                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <metric.icon className="h-6 w-6 text-primary" />
+              <div className="flex justify-center mb-6">
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <metric.icon className="h-5 w-5 text-primary" />
                 </div>
               </div>
-              <div className="font-heading font-bold text-4xl md:text-5xl mb-2 bg-gradient-to-r from-primary to-[hsl(25_95%_55%)] bg-clip-text text-transparent">
+              <div className="font-heading font-semibold text-4xl md:text-5xl mb-3 text-foreground">
                 {metric.value}
               </div>
               <p className="text-muted-foreground text-sm md:text-base">{metric.label}</p>

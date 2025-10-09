@@ -21,30 +21,30 @@ const problems = [
 
 export default function ProblemSection() {
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-muted">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
+    <section className="py-20 md:py-28 lg:py-36 bg-muted/30">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
+        <div className="text-center mb-20">
+          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
             The Problems Dealers Face
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
             Running a successful dealership is hard enough without technology holding you back
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {problems.map((problem, index) => (
             <Card 
               key={index} 
-              className="p-8 hover-elevate active-elevate-2 transition-all"
+              className="p-10 hover-elevate active-elevate-2 transition-all border"
               data-testid={`card-problem-${index}`}
             >
               <div className="flex justify-center mb-6">
-                <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
-                  <problem.icon className="h-8 w-8 text-primary" />
+                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center">
+                  <problem.icon className="h-7 w-7 text-primary" />
                 </div>
               </div>
-              <h3 className="font-semibold text-xl mb-3 text-center">{problem.title}</h3>
+              <h3 className="font-medium text-lg md:text-xl mb-4 text-center">{problem.title}</h3>
               <p className="text-muted-foreground text-center leading-relaxed">
                 {problem.description}
               </p>

@@ -27,34 +27,34 @@ export default function TemplatesSection() {
   const [, setLocation] = useLocation();
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-muted">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
+    <section className="py-20 md:py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
+        <div className="text-center mb-20">
+          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
             Professional Templates
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
             Choose from our collection of stunning templates designed specifically for auto dealerships
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {templates.map((template, index) => (
             <Card 
               key={index} 
-              className="overflow-hidden hover-elevate active-elevate-2 transition-all group"
+              className="overflow-hidden hover-elevate active-elevate-2 transition-all border"
               data-testid={`card-template-${index}`}
             >
-              <div className="relative aspect-video overflow-hidden">
+              <div className="relative aspect-video overflow-hidden bg-muted/30">
                 <img 
                   src={template.image} 
                   alt={template.name}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="font-semibold text-xl mb-2">{template.name}</h3>
-                <p className="text-muted-foreground mb-4">{template.description}</p>
+              <div className="p-8">
+                <h3 className="font-medium text-lg md:text-xl mb-3">{template.name}</h3>
+                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">{template.description}</p>
                 <Button 
                   variant="outline" 
                   className="w-full"

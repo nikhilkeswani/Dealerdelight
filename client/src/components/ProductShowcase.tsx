@@ -40,37 +40,35 @@ const features = [
 
 export default function ProductShowcase() {
   return (
-    <section className="py-16 md:py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
-            <span className="bg-gradient-to-r from-foreground via-primary to-[hsl(25_95%_55%)] bg-clip-text text-transparent">
-              Everything You Need to Sell More Cars
-            </span>
+    <section className="py-20 md:py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
+        <div className="text-center mb-20">
+          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6 text-foreground">
+            Everything You Need to Sell More Cars
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
             All the tools to run your dealership online in one powerful, easy-to-use platform
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 mb-12">
           {features.slice(0, 2).map((feature, index) => (
-            <Card key={index} className="overflow-hidden hover-elevate active-elevate-2 transition-all" data-testid={`feature-card-${index}`}>
-              <div className="aspect-video overflow-hidden bg-gradient-to-br from-primary/5 to-[hsl(25_95%_55%)]/5">
+            <Card key={index} className="overflow-hidden hover-elevate active-elevate-2 transition-all border" data-testid={`feature-card-${index}`}>
+              <div className="aspect-video overflow-hidden bg-muted/30">
                 <img 
                   src={feature.image} 
                   alt={feature.title}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-8">
+              <div className="p-8 md:p-10">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary/20 to-[hsl(25_95%_55%)]/20 flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="h-6 w-6 text-primary" />
+                  <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <feature.icon className="h-5 w-5 text-primary" />
                   </div>
-                  <h3 className="font-heading font-semibold text-2xl">{feature.title}</h3>
+                  <h3 className="font-heading font-medium text-xl md:text-2xl">{feature.title}</h3>
                 </div>
-                <p className="text-muted-foreground text-lg leading-relaxed">
+                <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -78,15 +76,15 @@ export default function ProductShowcase() {
           ))}
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {features.slice(2).map((feature, index) => (
-            <Card key={index + 2} className="p-6 hover-elevate active-elevate-2 transition-all" data-testid={`feature-card-${index + 2}`}>
-              <div className="flex justify-center mb-4">
-                <div className="h-14 w-14 rounded-lg bg-gradient-to-br from-primary/20 to-[hsl(25_95%_55%)]/20 flex items-center justify-center">
-                  <feature.icon className="h-7 w-7 text-primary" />
+            <Card key={index + 2} className="p-8 hover-elevate active-elevate-2 transition-all border" data-testid={`feature-card-${index + 2}`}>
+              <div className="flex justify-center mb-6">
+                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <feature.icon className="h-6 w-6 text-primary" />
                 </div>
               </div>
-              <h3 className="font-semibold text-lg mb-3 text-center">{feature.title}</h3>
+              <h3 className="font-medium text-base md:text-lg mb-3 text-center">{feature.title}</h3>
               <p className="text-muted-foreground text-sm text-center leading-relaxed">
                 {feature.description}
               </p>

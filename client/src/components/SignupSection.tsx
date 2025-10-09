@@ -4,12 +4,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { ArrowRight, CheckCircle, Sparkles } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
 const formSchema = z.object({
-  email: z.string().email("Please enter a valid email"),
-  dealershipName: z.string().min(2, "Dealership name is required"),
+  fullName: z.string().min(2, "Please enter your full name"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  dealershipName: z.string().min(2, "Please enter your dealership name"),
+  message: z.string().min(10, "Please tell us about your requirements"),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -21,14 +25,17 @@ export default function SignupSection() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      fullName: "",
       email: "",
+      phone: "",
       dealershipName: "",
+      message: "",
     },
   });
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    console.log("Trial signup:", data); //todo: remove mock functionality
+    console.log("Demo request:", data);
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsSubmitting(false);
     setIsSubmitted(true);
@@ -36,21 +43,21 @@ export default function SignupSection() {
 
   if (isSubmitted) {
     return (
-      <section id="signup-section" className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/10 to-[hsl(25_95%_55%)]/10">
-        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="h-20 w-20 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center">
-              <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-500" />
+      <section id="signup-section" className="py-20 md:py-28 lg:py-36 bg-muted/30">
+        <div className="max-w-2xl mx-auto px-6 md:px-8 lg:px-12 text-center">
+          <div className="flex justify-center mb-8">
+            <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
+              <CheckCircle className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h3 className="font-heading font-bold text-3xl md:text-4xl mb-4">
-            Welcome to DealerDelight!
+          <h3 className="font-heading font-semibold text-3xl md:text-4xl mb-6">
+            Thank You for Your Interest
           </h3>
-          <p className="text-muted-foreground text-lg mb-6">
-            Check your email for your trial access link. You'll be selling cars online in minutes!
+          <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+            We've received your demo request. Our team will reach out within 24 hours to schedule a personalized demonstration of DealerDelight.
           </p>
           <p className="text-sm text-muted-foreground">
-            Need help? Contact us at support@dealerdelight.com
+            Questions? Contact us at hello@dealerdelight.com
           </p>
         </div>
       </section>
@@ -58,39 +65,72 @@ export default function SignupSection() {
   }
 
   return (
-    <section id="signup-section" className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/10 to-[hsl(25_95%_55%)]/10">
-      <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+    <section id="signup-section" className="py-20 md:py-28 lg:py-36 bg-muted/30">
+      <div className="max-w-3xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
-            <Sparkles className="h-4 w-4" />
-            No Credit Card Required
-          </div>
-          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
-            <span className="bg-gradient-to-r from-foreground via-primary to-[hsl(25_95%_55%)] bg-clip-text text-transparent">
-              Start Your 14-Day Free Trial
-            </span>
+          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
+            Book Your Free Demo
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
-            Get instant access to all features. Set up your dealership website in minutes.
+            See how DealerDelight can transform your dealership. Schedule a personalized demonstration with our team.
           </p>
         </div>
         
-        <div className="max-w-md mx-auto">
+        <div className="max-w-xl mx-auto">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium">Full Name</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="John Smith" 
+                        {...field} 
+                        className="h-12 text-base"
+                        data-testid="input-full-name"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-semibold">Work Email</FormLabel>
+                    <FormLabel className="text-sm font-medium">Work Email</FormLabel>
                     <FormControl>
                       <Input 
                         type="email" 
-                        placeholder="you@yourdealership.com" 
+                        placeholder="john@yourdealership.com" 
                         {...field} 
-                        className="border-2 focus:border-primary h-12 text-base"
-                        data-testid="input-trial-email"
+                        className="h-12 text-base"
+                        data-testid="input-email"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium">Phone Number</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="tel" 
+                        placeholder="+1 (555) 123-4567" 
+                        {...field} 
+                        className="h-12 text-base"
+                        data-testid="input-phone"
                       />
                     </FormControl>
                     <FormMessage />
@@ -103,13 +143,32 @@ export default function SignupSection() {
                 name="dealershipName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-semibold">Dealership Name</FormLabel>
+                    <FormLabel className="text-sm font-medium">Dealership Name</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="Your Dealership Name" 
                         {...field} 
-                        className="border-2 focus:border-primary h-12 text-base"
-                        data-testid="input-trial-dealership"
+                        className="h-12 text-base"
+                        data-testid="input-dealership-name"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-medium">Tell Us About Your Requirements</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="What features are most important to your dealership? How many vehicles do you typically have in inventory?" 
+                        {...field} 
+                        className="min-h-32 text-base resize-none"
+                        data-testid="input-message"
                       />
                     </FormControl>
                     <FormMessage />
@@ -119,22 +178,15 @@ export default function SignupSection() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-[hsl(25_95%_55%)] hover:bg-[hsl(25_95%_50%)] text-white py-6 text-lg font-semibold shadow-lg border border-[hsl(25_95%_45%)]"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-base font-medium"
                 disabled={isSubmitting}
-                data-testid="button-start-free-trial"
+                data-testid="button-book-demo"
               >
-                {isSubmitting ? (
-                  "Setting Up Your Trial..."
-                ) : (
-                  <>
-                    Start Free Trial
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </>
-                )}
+                {isSubmitting ? "Sending Request..." : "Book My Free Demo"}
               </Button>
               
               <p className="text-center text-sm text-muted-foreground">
-                Full access for 14 days. No credit card required. Cancel anytime.
+                We'll contact you within 24 hours to schedule your personalized demo
               </p>
             </form>
           </Form>

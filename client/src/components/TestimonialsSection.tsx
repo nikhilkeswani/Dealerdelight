@@ -30,44 +30,44 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-muted">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
+    <section className="py-20 md:py-28 lg:py-36 bg-muted/30">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
+        <div className="text-center mb-20">
+          <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
             Loved by Dealership Owners
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
             See how DealerDelight is helping dealerships sell more cars and grow their business
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="p-8 hover-elevate active-elevate-2 transition-all" data-testid={`testimonial-${index}`}>
-              <div className="flex gap-1 mb-4">
+            <Card key={index} className="p-10 hover-elevate active-elevate-2 transition-all border" data-testid={`testimonial-${index}`}>
+              <div className="flex gap-1 mb-6">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-[hsl(25_95%_55%)] text-[hsl(25_95%_55%)]" />
+                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
                 ))}
               </div>
               
-              <p className="text-foreground text-base leading-relaxed mb-6 italic">
+              <p className="text-foreground text-base leading-relaxed mb-8">
                 "{testimonial.quote}"
               </p>
               
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex items-center gap-4 mb-6">
                 <img 
                   src={testimonial.image} 
                   alt={testimonial.name}
                   className="h-12 w-12 rounded-full object-cover"
                 />
                 <div>
-                  <div className="font-semibold">{testimonial.name}</div>
+                  <div className="font-medium text-sm">{testimonial.name}</div>
                   <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                 </div>
               </div>
               
-              <div className="pt-4 border-t">
-                <div className="text-sm font-semibold text-primary">{testimonial.result}</div>
+              <div className="pt-6 border-t">
+                <div className="text-sm font-medium text-primary">{testimonial.result}</div>
               </div>
             </Card>
           ))}

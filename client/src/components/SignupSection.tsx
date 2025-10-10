@@ -69,10 +69,10 @@ export default function SignupSection() {
       <div className="max-w-3xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-12">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
-            <span className="gradient-text-blue-purple">Book Your Demo</span>
+            <span className="gradient-text-blue-purple">Ready to Sell More Cars Online?</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            See how DealerDelight can transform your dealership. Schedule a personalized demonstration with our team.
+          <p className="text-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-2">
+            Book your free demo. See your dealership online in 24 hours.
           </p>
         </div>
         

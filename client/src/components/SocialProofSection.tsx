@@ -21,7 +21,7 @@ const metrics = [
     value: "4.9/5",
     label: "Customer Rating",
     gradient: "from-primary-purple/20 to-accent-purple/20",
-    iconBg: "from-primary-purple to-accent-purple"
+    iconBg: "from-amber-400 to-yellow-500"
   }
 ];
 
@@ -44,7 +44,7 @@ export default function SocialProofSection() {
             >
               <div className="flex justify-center mb-6">
                 <div className={`h-16 w-16 rounded-2xl bg-gradient-to-br ${metric.iconBg} flex items-center justify-center shadow-lg`}>
-                  <metric.icon className="h-8 w-8 text-white" />
+                  <metric.icon className={`h-8 w-8 ${index === 2 ? 'text-white' : 'text-white'}`} />
                 </div>
               </div>
               <div className="font-bold text-5xl md:text-6xl mb-3 gradient-text-blue-purple">

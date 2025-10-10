@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Package, BarChart, Globe, TrendingUp, DollarSign, Mail, Phone } from "lucide-react";
+import { Users, Package, BarChart, Globe, TrendingUp, DollarSign, Mail, Phone, Eye } from "lucide-react";
+import carImage1 from "@assets/stock_images/luxury_sedan_car_bmw_092ebb06.jpg";
+import carImage2 from "@assets/stock_images/luxury_sedan_car_bmw_6073f521.jpg";
+import carImage3 from "@assets/stock_images/luxury_sedan_car_bmw_cdd34752.jpg";
+import carImage4 from "@assets/stock_images/luxury_sedan_car_bmw_1b525f1c.jpg";
 
 const tabs = [
   { id: "crm", label: "CRM Dashboard", icon: Users },
@@ -121,37 +125,64 @@ export default function PlatformDemo() {
               <Card className="p-8 md:p-10 shadow-2xl border-2" data-testid="demo-inventory">
                 <h3 className="text-2xl font-semibold mb-6 text-foreground">Vehicle Inventory</h3>
                 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="bg-gradient-to-br from-card to-muted/30 rounded-xl overflow-hidden border border-border hover-elevate">
-                    <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary-purple/20 flex items-center justify-center">
-                      <div className="text-6xl">🚗</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                    <div className="aspect-video bg-muted overflow-hidden relative">
+                      <img src={carImage1} alt="2023 BMW 3 Series" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                    </div>
+                    <div className="p-4">
+                      <div className="font-semibold text-foreground mb-1">2023 BMW 3 Series</div>
+                      <div className="text-2xl font-bold gradient-text-blue-purple mb-2">€45,000</div>
+                      <div className="text-sm text-muted-foreground mb-3">12,000 km</div>
+                      <Button size="sm" variant="outline" className="w-full" data-testid="button-view-vehicle-details">
+                        <Eye className="h-3 w-3 mr-2" />
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                    <div className="aspect-video bg-muted overflow-hidden relative">
+                      <img src={carImage2} alt="2024 Mercedes C-Class" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                    </div>
+                    <div className="p-4">
+                      <div className="font-semibold text-foreground mb-1">2024 Mercedes C-Class</div>
+                      <div className="text-2xl font-bold gradient-text-cyan-blue mb-2">€52,900</div>
+                      <div className="text-sm text-muted-foreground mb-3">8,500 km</div>
+                      <Button size="sm" variant="outline" className="w-full" data-testid="button-view-vehicle-details">
+                        <Eye className="h-3 w-3 mr-2" />
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                    <div className="aspect-video bg-muted overflow-hidden relative">
+                      <img src={carImage3} alt="2023 Audi A4" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                    </div>
+                    <div className="p-4">
+                      <div className="font-semibold text-foreground mb-1">2023 Audi A4</div>
+                      <div className="text-2xl font-bold gradient-text-blue-purple mb-2">€48,500</div>
+                      <div className="text-sm text-muted-foreground mb-3">15,200 km</div>
+                      <Button size="sm" variant="outline" className="w-full" data-testid="button-view-vehicle-details">
+                        <Eye className="h-3 w-3 mr-2" />
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                    <div className="aspect-video bg-muted overflow-hidden relative">
+                      <img src={carImage4} alt="2024 BMW X5" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2024 BMW X5</div>
-                      <div className="text-2xl font-bold gradient-text-blue-purple mb-2">$68,900</div>
-                      <div className="text-sm text-muted-foreground">In Stock • 2,500 mi</div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-card to-muted/30 rounded-xl overflow-hidden border border-border hover-elevate">
-                    <div className="aspect-video bg-gradient-to-br from-accent/20 to-primary/20 flex items-center justify-center">
-                      <div className="text-6xl">🚙</div>
-                    </div>
-                    <div className="p-4">
-                      <div className="font-semibold text-foreground mb-1">2023 Tesla Model 3</div>
-                      <div className="text-2xl font-bold gradient-text-cyan-blue mb-2">$42,500</div>
-                      <div className="text-sm text-muted-foreground">In Stock • 8,200 mi</div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-card to-muted/30 rounded-xl overflow-hidden border border-border hover-elevate">
-                    <div className="aspect-video bg-gradient-to-br from-primary-purple/20 to-accent-purple/20 flex items-center justify-center">
-                      <div className="text-6xl">🚐</div>
-                    </div>
-                    <div className="p-4">
-                      <div className="font-semibold text-foreground mb-1">2024 Audi Q7</div>
-                      <div className="text-2xl font-bold gradient-text-blue-purple mb-2">$72,400</div>
-                      <div className="text-sm text-muted-foreground">In Stock • 1,100 mi</div>
+                      <div className="text-2xl font-bold gradient-text-blue-purple mb-2">€68,900</div>
+                      <div className="text-sm text-muted-foreground mb-3">5,800 km</div>
+                      <Button size="sm" variant="outline" className="w-full" data-testid="button-view-vehicle-details">
+                        <Eye className="h-3 w-3 mr-2" />
+                        View Details
+                      </Button>
                     </div>
                   </div>
                 </div>

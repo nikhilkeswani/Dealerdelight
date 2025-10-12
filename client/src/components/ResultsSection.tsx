@@ -7,12 +7,14 @@ export default function ResultsSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-16">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
-            <span className="gradient-text-blue-purple">Real Results</span>
+            <span className="text-foreground">From</span>{" "}
+            <span className="text-destructive">Struggling</span>
             <br />
-            <span className="text-foreground">for Real Dealerships</span>
+            <span className="text-foreground">to</span>{" "}
+            <span className="gradient-text-blue-purple">Thriving</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-            See how dealerships transformed their business with DealerDelight
+            Real dealerships achieving measurable growth with DealerDelight
           </p>
         </div>
 

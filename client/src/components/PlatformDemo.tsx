@@ -304,14 +304,14 @@ export default function PlatformDemo() {
                     </div>
                     
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="aspect-square bg-gradient-to-br from-primary/10 to-accent/10 rounded-lg flex items-center justify-center text-3xl">
-                        🚗
+                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
+                        <img src={carImage1} alt="Featured vehicle" className="w-full h-full object-cover" />
                       </div>
-                      <div className="aspect-square bg-gradient-to-br from-accent/10 to-primary-purple/10 rounded-lg flex items-center justify-center text-3xl">
-                        🚙
+                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
+                        <img src={carImage2} alt="Featured vehicle" className="w-full h-full object-cover" />
                       </div>
-                      <div className="aspect-square bg-gradient-to-br from-primary-purple/10 to-primary/10 rounded-lg flex items-center justify-center text-3xl">
-                        🚐
+                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
+                        <img src={carImage3} alt="Featured vehicle" className="w-full h-full object-cover" />
                       </div>
                     </div>
                   </div>

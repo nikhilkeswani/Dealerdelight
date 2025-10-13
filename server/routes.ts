@@ -47,6 +47,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint to check email configuration
+  app.get("/api/test-email", async (req, res) => {
+    try {
+      await sendLeadNotification({
+        name: "Test User",
+        email: "test@example.com",
+        phone: "1234567890",
+        dealershipName: "Test Dealership",
+        message: "This is a test email"
+      });
+      res.json({ success: true, message: "Email sent successfully" });
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        error: error instanceof Error ? error.message : "Unknown error",
+        details: error
+      });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

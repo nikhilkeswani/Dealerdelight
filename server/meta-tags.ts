@@ -37,6 +37,34 @@ export function injectMetaTags(html: string, path: string, baseUrl: string): str
   const meta = getMetaTagsForPath(path);
   const url = `${baseUrl}${path}`;
   
+  // Generate structured data based on path
+  let structuredData = '';
+  if (path === '/' || path === '') {
+    structuredData = `
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DealerDelight",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "199",
+        "priceCurrency": "EUR"
+      },
+      "description": "${meta.description}",
+      "url": "${baseUrl}",
+      "screenshot": "${meta.ogImage}",
+      "provider": {
+        "@type": "Organization",
+        "name": "DealerDelight",
+        "url": "${baseUrl}"
+      }
+    }
+    </script>`;
+  }
+  
   const metaTagsHtml = `
     <title>${meta.title}</title>
     <meta name="description" content="${meta.description}">
@@ -55,6 +83,7 @@ export function injectMetaTags(html: string, path: string, baseUrl: string): str
     <meta name="twitter:title" content="${meta.title}">
     <meta name="twitter:description" content="${meta.description}">
     <meta name="twitter:image" content="${meta.ogImage}">
+    ${structuredData}
   `;
   
   // Replace the existing title and description

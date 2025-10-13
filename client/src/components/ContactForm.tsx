@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Send, CheckCircle } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -20,7 +23,7 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function ContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -33,13 +36,24 @@ export default function ContactForm() {
     },
   });
 
+  const createLeadMutation = useMutation({
+    mutationFn: async (data: FormData) => {
+      return await apiRequest("POST", "/api/leads", data);
+    },
+    onSuccess: () => {
+      setIsSubmitted(true);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to submit your request. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const onSubmit = async (data: FormData) => {
-    setIsSubmitting(true);
-    console.log("Form submitted:", data); //todo: remove mock functionality
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    createLeadMutation.mutate(data);
   };
 
   if (isSubmitted) {
@@ -175,10 +189,10 @@ export default function ContactForm() {
         <Button 
           type="submit" 
           className="w-full bg-[hsl(25_95%_55%)] hover:bg-[hsl(25_95%_50%)] text-white py-6 text-lg font-semibold shadow-lg border border-[hsl(25_95%_45%)]"
-          disabled={isSubmitting}
+          disabled={createLeadMutation.isPending}
           data-testid="button-book-demo"
         >
-          {isSubmitting ? (
+          {createLeadMutation.isPending ? (
             "Sending..."
           ) : (
             <>

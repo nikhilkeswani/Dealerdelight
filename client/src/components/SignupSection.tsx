@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { CheckCircle } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
@@ -20,7 +23,7 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function SignupSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -33,12 +36,32 @@ export default function SignupSection() {
     },
   });
 
+  const createLeadMutation = useMutation({
+    mutationFn: async (data: FormData) => {
+      // Transform field names to match API schema
+      const apiData = {
+        name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        dealershipName: data.dealershipName,
+        message: data.message,
+      };
+      return await apiRequest("POST", "/api/leads", apiData);
+    },
+    onSuccess: () => {
+      setIsSubmitted(true);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to submit your request. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const onSubmit = async (data: FormData) => {
-    setIsSubmitting(true);
-    console.log("Demo request:", data);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    createLeadMutation.mutate(data);
   };
 
   if (isSubmitted) {
@@ -179,10 +202,10 @@ export default function SignupSection() {
               <Button 
                 type="submit" 
                 className="w-full gradient-bg text-white py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
-                disabled={isSubmitting}
+                disabled={createLeadMutation.isPending}
                 data-testid="button-book-demo"
               >
-                {isSubmitting ? "Sending Request..." : "Book My Free Demo"}
+                {createLeadMutation.isPending ? "Sending Request..." : "Book My Free Demo"}
               </Button>
               
               <p className="text-center text-sm text-muted-foreground">

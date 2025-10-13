@@ -9,8 +9,8 @@ app.use(express.urlencoded({ extended: false }));
 
 // Meta tag injection middleware - buffers HTML responses to inject meta tags
 app.use((req, res, next) => {
-  // Only inject meta tags for HTML requests (not API or static assets)
-  if (req.path.startsWith('/api') || req.path.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|json|map)$/)) {
+  // Only inject meta tags for HTML requests (not API or static assets or sitemap)
+  if (req.path.startsWith('/api') || req.path === '/sitemap.xml' || req.path === '/robots.txt' || req.path.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|json|map|xml)$/)) {
     return next();
   }
 

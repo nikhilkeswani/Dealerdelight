@@ -48,7 +48,11 @@ export async function sendLeadNotification(lead: {
 }) {
   const { client, fromEmail } = await getUncachableResendClient();
 
-  await client.emails.send({
+  console.log('Sending email notification...');
+  console.log('From email:', fromEmail);
+  console.log('To email:', fromEmail);
+  
+  const result = await client.emails.send({
     from: fromEmail,
     to: fromEmail, // Send to your own email for now
     subject: `New Demo Request from ${lead.dealershipName}`,
@@ -63,4 +67,6 @@ export async function sendLeadNotification(lead: {
       <p>Submitted at: ${new Date().toLocaleString()}</p>
     `
   });
+  
+  console.log('Email sent successfully:', result);
 }

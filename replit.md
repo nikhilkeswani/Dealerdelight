@@ -83,15 +83,16 @@ Preferred communication style: Simple, everyday language.
 ### Component Architecture
 
 **Page Structure:**
-- Home page: Marketing landing page with multiple sections (hero, social proof, features, pricing, etc.)
+- Home page: Marketing landing page with multiple sections (hero, instant preview generator, social proof, features, pricing, etc.)
 - Demo page: Interactive template previews with vehicle inventory displays
 - Admin page: Secure dashboard for viewing and managing leads with search/filter and CSV export
 - Not Found page: 404 error handling
 
 **Reusable Components:**
-- Section-based component organization (HeroSection, PricingSection, etc.)
+- Section-based component organization (HeroSection, InstantPreviewSection, PricingSection, etc.)
 - Form components with success states (ContactForm, SignupSection)
 - Template showcase components (DemoTemplates with variant support)
+- Product-led growth components (InstantPreviewSection with real-time dealership website preview)
 - Full shadcn/ui component library for UI primitives
 
 **State Management:**
@@ -99,6 +100,24 @@ Preferred communication style: Simple, everyday language.
 - Server state via TanStack React Query
 - Local component state with React hooks
 - Toast notifications for user feedback
+
+### Product-Led Growth Features
+
+**Instant Preview Generator:**
+- Interactive section positioned immediately after hero for maximum engagement
+- Real-time website preview that updates as user types their dealership name
+- Features:
+  - Single input field for dealership name
+  - Live browser mockup showing:
+    - Sanitized domain URL (dealershipname.dealerdelight.com)
+    - Branded header with dealership logo and name
+    - Personalized hero section with welcome message
+    - Sample vehicle inventory cards
+    - Branded footer
+  - Domain sanitization: removes special characters, converts spaces to hyphens, lowercase
+  - CTA button that smoothly scrolls to signup form
+- Creates immediate "aha moment" - users see their own dealership website in 30 seconds
+- No backend required - pure frontend React state for instant performance
 
 ## External Dependencies
 

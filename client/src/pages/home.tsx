@@ -1,4 +1,5 @@
 import HeroSection from "@/components/HeroSection";
+import InstantPreviewSection from "@/components/InstantPreviewSection";
 import SocialProofSection from "@/components/SocialProofSection";
 import ProblemsSection from "@/components/ProblemsSection";
 import PlatformDemo from "@/components/PlatformDemo";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <HeroSection />
+      <InstantPreviewSection />
       <SocialProofSection />
       <ProblemsSection />
       <PlatformDemo />

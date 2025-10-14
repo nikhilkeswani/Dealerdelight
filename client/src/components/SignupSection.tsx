@@ -5,17 +5,32 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { CheckCircle } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
+const COUNTRY_CODES = [
+  { value: "+1", label: "+1 (US/Canada)" },
+  { value: "+44", label: "+44 (UK)" },
+  { value: "+61", label: "+61 (Australia)" },
+  { value: "+91", label: "+91 (India)" },
+  { value: "+86", label: "+86 (China)" },
+  { value: "+49", label: "+49 (Germany)" },
+  { value: "+33", label: "+33 (France)" },
+  { value: "+81", label: "+81 (Japan)" },
+  { value: "+971", label: "+971 (UAE)" },
+];
+
 const formSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
   email: z.string().email("Please enter a valid email address"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
+  countryCode: z.string().min(1, "Country code is required"),
+  phone: z.string().min(6, "Please enter a valid phone number"),
   dealershipName: z.string().min(2, "Please enter your dealership name"),
+  dealerWebsite: z.string().url("Please enter a valid website URL").optional().or(z.literal("")),
   message: z.string().min(10, "Please tell us about your requirements"),
 });
 
@@ -30,8 +45,10 @@ export default function SignupSection() {
     defaultValues: {
       fullName: "",
       email: "",
+      countryCode: "+1",
       phone: "",
       dealershipName: "",
+      dealerWebsite: "",
       message: "",
     },
   });
@@ -42,8 +59,10 @@ export default function SignupSection() {
       const apiData = {
         name: data.fullName,
         email: data.email,
+        countryCode: data.countryCode,
         phone: data.phone,
         dealershipName: data.dealershipName,
+        dealerWebsite: data.dealerWebsite || undefined,
         message: data.message,
       };
       return await apiRequest("POST", "/api/leads", apiData);
@@ -141,25 +160,52 @@ export default function SignupSection() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="phone"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-semibold">Phone Number</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="tel" 
-                        placeholder="+1 (555) 123-4567" 
-                        {...field} 
-                        className="h-12 text-base border-2 focus:border-primary"
-                        data-testid="input-phone"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-[140px_1fr] gap-3">
+                <FormField
+                  control={form.control}
+                  name="countryCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold">Country</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="h-12 border-2" data-testid="select-country-code">
+                            <SelectValue placeholder="Code" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {COUNTRY_CODES.map((country) => (
+                            <SelectItem key={country.value} value={country.value}>
+                              {country.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold">Phone Number</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="tel" 
+                          placeholder="555-123-4567" 
+                          {...field} 
+                          className="h-12 text-base border-2 focus:border-primary"
+                          data-testid="input-phone"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
               
               <FormField
                 control={form.control}
@@ -173,6 +219,26 @@ export default function SignupSection() {
                         {...field} 
                         className="h-12 text-base border-2 focus:border-primary"
                         data-testid="input-dealership-name"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="dealerWebsite"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm font-semibold">Dealer Website (Optional)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="url"
+                        placeholder="https://yourdealership.com" 
+                        {...field} 
+                        className="h-12 text-base border-2 focus:border-primary"
+                        data-testid="input-dealer-website"
                       />
                     </FormControl>
                     <FormMessage />

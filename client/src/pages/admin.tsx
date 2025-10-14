@@ -42,10 +42,7 @@ export default function Admin() {
     setIsLoggingIn(true);
 
     try {
-      const response = await apiRequest("/api/admin/login", {
-        method: "POST",
-        body: JSON.stringify({ password }),
-      });
+      const response = await apiRequest("POST", "/api/admin/login", { password });
 
       const data = await response.json();
       if (data.token) {

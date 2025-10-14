@@ -64,19 +64,23 @@ export default function Admin() {
       lead.name.toLowerCase().includes(searchTerm) ||
       lead.email.toLowerCase().includes(searchTerm) ||
       lead.dealershipName.toLowerCase().includes(searchTerm) ||
-      lead.phone?.includes(searchTerm)
+      lead.dealerWebsite?.toLowerCase().includes(searchTerm) ||
+      lead.phone?.includes(searchTerm) ||
+      lead.countryCode?.includes(searchTerm)
     );
   });
 
   const exportToCSV = () => {
     if (!filteredLeads) return;
 
-    const headers = ["Name", "Email", "Phone", "Dealership", "Message", "Date"];
+    const headers = ["Name", "Email", "Country Code", "Phone", "Dealership", "Dealer Website", "Message", "Date"];
     const rows = filteredLeads.map((lead) => [
       lead.name,
       lead.email,
+      lead.countryCode || "",
       lead.phone || "",
       lead.dealershipName,
+      lead.dealerWebsite || "",
       lead.message || "",
       new Date(lead.createdAt || "").toLocaleString(),
     ]);
@@ -180,6 +184,7 @@ export default function Admin() {
                       <TableHead>Email</TableHead>
                       <TableHead>Phone</TableHead>
                       <TableHead>Dealership</TableHead>
+                      <TableHead>Website</TableHead>
                       <TableHead>Message</TableHead>
                       <TableHead>Date</TableHead>
                     </TableRow>
@@ -195,10 +200,22 @@ export default function Admin() {
                             {lead.email}
                           </TableCell>
                           <TableCell data-testid={`text-phone-${lead.id}`}>
-                            {lead.phone || "-"}
+                            {lead.countryCode} {lead.phone || "-"}
                           </TableCell>
                           <TableCell data-testid={`text-dealership-${lead.id}`}>
                             {lead.dealershipName}
+                          </TableCell>
+                          <TableCell data-testid={`text-website-${lead.id}`}>
+                            {lead.dealerWebsite ? (
+                              <a 
+                                href={lead.dealerWebsite} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-primary hover:underline"
+                              >
+                                Link
+                              </a>
+                            ) : "-"}
                           </TableCell>
                           <TableCell className="max-w-xs truncate" data-testid={`text-message-${lead.id}`}>
                             {lead.message || "-"}
@@ -212,7 +229,7 @@ export default function Admin() {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                        <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                           {filter ? "No leads match your search" : "No leads yet"}
                         </TableCell>
                       </TableRow>

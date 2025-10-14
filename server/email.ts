@@ -42,8 +42,10 @@ async function getUncachableResendClient() {
 export async function sendLeadNotification(lead: {
   name: string;
   email: string;
+  countryCode: string;
   phone: string;
   dealershipName: string;
+  dealerWebsite?: string;
   message?: string;
 }) {
   const { client, fromEmail } = await getUncachableResendClient();
@@ -60,8 +62,9 @@ export async function sendLeadNotification(lead: {
       <h2>New Demo Request Received</h2>
       <p><strong>Name:</strong> ${lead.name}</p>
       <p><strong>Email:</strong> ${lead.email}</p>
-      <p><strong>Phone:</strong> ${lead.phone}</p>
+      <p><strong>Phone:</strong> ${lead.countryCode} ${lead.phone}</p>
       <p><strong>Dealership:</strong> ${lead.dealershipName}</p>
+      ${lead.dealerWebsite ? `<p><strong>Website:</strong> <a href="${lead.dealerWebsite}">${lead.dealerWebsite}</a></p>` : ''}
       ${lead.message ? `<p><strong>Message:</strong> ${lead.message}</p>` : ''}
       <hr>
       <p>Submitted at: ${new Date().toLocaleString()}</p>

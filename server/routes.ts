@@ -56,8 +56,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         await sendLeadNotification({
           name: lead.name,
           email: lead.email,
+          countryCode: lead.countryCode,
           phone: lead.phone,
           dealershipName: lead.dealershipName,
+          dealerWebsite: lead.dealerWebsite || undefined,
           message: lead.message || undefined
         });
       } catch (emailError) {
@@ -91,8 +93,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await sendLeadNotification({
         name: "Test User",
         email: "test@example.com",
+        countryCode: "+1",
         phone: "1234567890",
         dealershipName: "Test Dealership",
+        dealerWebsite: "https://test-dealership.com",
         message: "This is a test email"
       });
       res.json({ success: true, message: "Email sent successfully" });

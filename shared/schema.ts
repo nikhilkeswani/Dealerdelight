@@ -13,8 +13,10 @@ export const leads = pgTable("leads", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   email: text("email").notNull(),
+  countryCode: text("country_code").notNull().default('+1'),
   phone: text("phone").notNull(),
   dealershipName: text("dealership_name").notNull(),
+  dealerWebsite: text("dealer_website"),
   message: text("message"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

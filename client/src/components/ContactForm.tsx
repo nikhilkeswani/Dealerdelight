@@ -5,17 +5,32 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Send, CheckCircle } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
+const COUNTRY_CODES = [
+  { value: "+1", label: "+1 (US/Canada)" },
+  { value: "+44", label: "+44 (UK)" },
+  { value: "+61", label: "+61 (Australia)" },
+  { value: "+91", label: "+91 (India)" },
+  { value: "+86", label: "+86 (China)" },
+  { value: "+49", label: "+49 (Germany)" },
+  { value: "+33", label: "+33 (France)" },
+  { value: "+81", label: "+81 (Japan)" },
+  { value: "+971", label: "+971 (UAE)" },
+];
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
+  countryCode: z.string().min(1, "Country code is required"),
+  phone: z.string().min(6, "Please enter a valid phone number"),
   dealershipName: z.string().min(2, "Dealership name is required"),
+  dealerWebsite: z.string().url("Please enter a valid website URL").optional().or(z.literal("")),
   message: z.string().optional(),
 });
 
@@ -30,8 +45,10 @@ export default function ContactForm() {
     defaultValues: {
       name: "",
       email: "",
+      countryCode: "+1",
       phone: "",
       dealershipName: "",
+      dealerWebsite: "",
       message: "",
     },
   });
@@ -127,25 +144,47 @@ export default function ContactForm() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormField
-            control={form.control}
-            name="phone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-sm font-semibold">Phone Number</FormLabel>
-                <FormControl>
-                  <Input 
-                    type="tel" 
-                    placeholder="+1 (555) 123-4567" 
-                    {...field} 
-                    className="border-2 focus:border-primary"
-                    data-testid="input-phone"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          <FormItem>
+            <FormLabel className="text-sm font-semibold">Phone Number</FormLabel>
+            <div className="flex gap-2">
+              <FormField
+                control={form.control}
+                name="countryCode"
+                render={({ field }) => (
+                  <FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger className="w-[140px] border-2" data-testid="select-country-code">
+                        <SelectValue placeholder="Code" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {COUNTRY_CODES.map((country) => (
+                          <SelectItem key={country.value} value={country.value}>
+                            {country.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </FormControl>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormControl>
+                    <Input 
+                      type="tel" 
+                      placeholder="555-123-4567" 
+                      {...field} 
+                      className="border-2 focus:border-primary flex-1"
+                      data-testid="input-phone"
+                    />
+                  </FormControl>
+                )}
+              />
+            </div>
+            <FormMessage />
+          </FormItem>
           
           <FormField
             control={form.control}
@@ -165,6 +204,29 @@ export default function ContactForm() {
               </FormItem>
             )}
           />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormField
+            control={form.control}
+            name="dealerWebsite"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-sm font-semibold">Dealer Website (Optional)</FormLabel>
+                <FormControl>
+                  <Input 
+                    type="url" 
+                    placeholder="https://www.yoursite.com" 
+                    {...field} 
+                    className="border-2 focus:border-primary"
+                    data-testid="input-dealer-website"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <div></div>
         </div>
 
         <FormField

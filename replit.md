@@ -71,17 +71,21 @@ Preferred communication style: Simple, everyday language.
 
 ### Authentication and Authorization
 
-**Current State:**
-- Basic user schema with username/password fields defined
-- No active authentication implementation in routes
-- Prepared for session-based authentication (connect-pg-simple installed for PostgreSQL session store)
-- Query client configured with 401 handling strategies
+**Admin Dashboard Security:**
+- Server-side password authentication using ADMIN_PASSWORD environment variable
+- Cryptographically secure session tokens generated with crypto.randomBytes(32)
+- In-memory session storage (Set data structure)
+- Protected API routes using requireAdmin middleware
+- Token-based authentication via Authorization Bearer header
+- Automatic token invalidation on 401 responses
+- Client-side token storage in localStorage
 
 ### Component Architecture
 
 **Page Structure:**
 - Home page: Marketing landing page with multiple sections (hero, social proof, features, pricing, etc.)
 - Demo page: Interactive template previews with vehicle inventory displays
+- Admin page: Secure dashboard for viewing and managing leads with search/filter and CSV export
 - Not Found page: 404 error handling
 
 **Reusable Components:**
@@ -134,11 +138,20 @@ Preferred communication style: Simple, everyday language.
 
 ### API Integrations
 
-**Current State:**
-- No external API integrations implemented
-- Mock data used for vehicle inventory displays
-- Form submissions logged to console (TODO: remove mock functionality)
-- Prepared infrastructure for future API endpoints
+**Email Notifications (Resend):**
+- Integrated Resend for transactional emails
+- Sends lead notification emails to business owner when demo requests are submitted
+- Requires domain verification to send emails (currently pending user setup)
+
+**SEO & Marketing:**
+- Server-side meta tag injection for crawlers (Open Graph, Twitter Cards)
+- Dynamic sitemap.xml generation at /sitemap.xml
+- Robots.txt configuration at /robots.txt
+- JSON-LD structured data (Schema.org SoftwareApplication)
+
+**Database:**
+- PostgreSQL with Drizzle ORM for lead storage
+- Leads table stores demo request submissions with full contact details
 
 ### Build & Deployment
 

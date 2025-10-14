@@ -1,10 +1,48 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLeadSchema } from "@shared/schema";
 import { sendLeadNotification } from "./email";
+import { randomBytes } from "crypto";
+
+// Simple in-memory session storage (in production, use Redis or database)
+const sessions = new Set<string>();
+
+// Middleware to check admin authentication
+function requireAdmin(req: Request, res: Response, next: NextFunction) {
+  const sessionToken = req.headers.authorization?.replace("Bearer ", "");
+  
+  if (!sessionToken || !sessions.has(sessionToken)) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  
+  next();
+}
+
+// Generate a cryptographically secure session token
+function generateToken(): string {
+  return randomBytes(32).toString('hex');
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // POST /api/admin/login - Admin login with password
+  app.post("/api/admin/login", (req, res) => {
+    const { password } = req.body;
+    const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+    
+    if (!ADMIN_PASSWORD) {
+      console.error("ADMIN_PASSWORD environment variable is not set");
+      return res.status(500).json({ error: "Server configuration error" });
+    }
+    
+    if (password === ADMIN_PASSWORD) {
+      const token = generateToken();
+      sessions.add(token);
+      res.json({ token });
+    } else {
+      res.status(401).json({ error: "Invalid password" });
+    }
+  });
   // POST /api/leads - Create a new lead and send notification email
   app.post("/api/leads", async (req, res) => {
     try {
@@ -36,8 +74,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // GET /api/leads - Get all leads
-  app.get("/api/leads", async (req, res) => {
+  // GET /api/leads - Get all leads (protected, admin only)
+  app.get("/api/leads", requireAdmin, async (req, res) => {
     try {
       const leads = await storage.getLeads();
       res.json(leads);

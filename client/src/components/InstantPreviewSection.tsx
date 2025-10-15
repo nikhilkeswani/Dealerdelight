@@ -22,7 +22,7 @@ export default function InstantPreviewSection() {
 
   const templateStyles = {
     luxury: {
-      name: "Premium Luxury",
+      name: "Luxury Elite",
       headerBg: "bg-[hsl(0_0%_8%)]",
       headerText: "text-white",
       logoBg: "bg-[hsl(45_100%_65%)]/30",
@@ -38,23 +38,23 @@ export default function InstantPreviewSection() {
       footerText: "text-gray-400"
     },
     professional: {
-      name: "Clean Professional",
-      headerBg: "bg-[hsl(210_100%_45%)]",
+      name: "Classic Pro",
+      headerBg: "bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)]",
       headerText: "text-white",
       logoBg: "bg-white/20",
-      heroBg: "bg-gradient-to-br from-[hsl(210_100%_96%)] to-[hsl(210_100%_92%)]",
-      heroTitle: "text-[hsl(210_100%_40%)]",
-      heroText: "text-[hsl(215_15%_40%)]",
-      ctaBg: "bg-[hsl(210_100%_45%)]",
+      heroBg: "bg-gradient-to-br from-[hsl(220_85%_96%)] to-[hsl(260_75%_96%)]",
+      heroTitle: "bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent",
+      heroText: "text-[hsl(220_40%_35%)]",
+      ctaBg: "bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)]",
       ctaText: "text-white",
       cardBg: "bg-white",
-      cardBorder: "border-[hsl(210_20%_88%)]",
-      priceColor: "text-[hsl(210_100%_45%)]",
-      footerBg: "bg-[hsl(210_20%_96%)]",
-      footerText: "text-[hsl(215_15%_50%)]"
+      cardBorder: "border-[hsl(220_30%_88%)]",
+      priceColor: "bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent",
+      footerBg: "bg-gradient-to-r from-[hsl(220_85%_96%)] to-[hsl(260_75%_96%)]",
+      footerText: "text-[hsl(220_40%_45%)]"
     },
     dynamic: {
-      name: "Bold & Dynamic",
+      name: "Modern Edge",
       headerBg: "bg-gradient-to-r from-[hsl(25_95%_55%)] to-[hsl(190_95%_55%)]",
       headerText: "text-white",
       logoBg: "bg-white/20",
@@ -116,15 +116,15 @@ export default function InstantPreviewSection() {
               className={selectedTemplate === 'luxury' ? 'bg-[hsl(0_0%_8%)] text-[hsl(45_100%_65%)] hover:bg-[hsl(0_0%_8%)]/90' : ''}
               data-testid="button-template-luxury"
             >
-              Premium Luxury
+              Luxury Elite
             </Button>
             <Button
               variant={selectedTemplate === 'professional' ? 'default' : 'outline'}
               onClick={() => setSelectedTemplate('professional')}
-              className={selectedTemplate === 'professional' ? 'bg-[hsl(210_100%_45%)]' : ''}
+              className={selectedTemplate === 'professional' ? 'bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)]' : ''}
               data-testid="button-template-professional"
             >
-              Clean Professional
+              Classic Pro
             </Button>
             <Button
               variant={selectedTemplate === 'dynamic' ? 'default' : 'outline'}
@@ -132,7 +132,7 @@ export default function InstantPreviewSection() {
               className={selectedTemplate === 'dynamic' ? 'bg-gradient-to-r from-[hsl(25_95%_55%)] to-[hsl(190_95%_55%)]' : ''}
               data-testid="button-template-dynamic"
             >
-              Bold & Dynamic
+              Modern Edge
             </Button>
           </div>
 
@@ -183,7 +183,7 @@ export default function InstantPreviewSection() {
 
               {/* Sample Vehicle Card */}
               <div className="px-6 py-8">
-                <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'text-[hsl(45_100%_65%)]' : selectedTemplate === 'professional' ? 'text-[hsl(210_100%_45%)]' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
+                <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'text-[hsl(45_100%_65%)]' : selectedTemplate === 'professional' ? 'bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <div className="aspect-video bg-muted flex items-center justify-center">

@@ -23,10 +23,10 @@ export default function InstantPreviewSection() {
   const templateStyles = {
     luxury: {
       name: "Luxury Elite",
-      headerBg: "bg-gradient-to-r from-[hsl(0_0%_8%)] to-[hsl(25_20%_10%)]",
+      headerBg: "bg-gradient-to-r from-[hsl(0_0%_0%)] to-[hsl(30_40%_25%)]",
       headerText: "text-white",
       logoBg: "bg-gradient-to-br from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)]/40",
-      heroBg: "bg-gradient-to-br from-[hsl(0_0%_10%)] to-[hsl(25_25%_8%)]",
+      heroBg: "bg-gradient-to-br from-[hsl(0_0%_5%)] to-[hsl(25_35%_20%)]",
       heroTitle: "bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent",
       heroText: "text-gray-300",
       ctaBg: "bg-gradient-to-r from-[hsl(45_100%_65%)] to-[hsl(35_90%_50%)]",
@@ -34,7 +34,7 @@ export default function InstantPreviewSection() {
       cardBg: "bg-[hsl(0_0%_12%)]",
       cardBorder: "border-[hsl(45_100%_65%)]/20",
       priceColor: "bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent",
-      footerBg: "bg-gradient-to-r from-[hsl(0_0%_6%)] to-[hsl(25_20%_8%)]",
+      footerBg: "bg-gradient-to-r from-[hsl(0_0%_3%)] to-[hsl(15_30%_18%)]",
       footerText: "text-gray-400"
     },
     professional: {
@@ -113,7 +113,7 @@ export default function InstantPreviewSection() {
             <Button
               variant={selectedTemplate === 'luxury' ? 'default' : 'outline'}
               onClick={() => setSelectedTemplate('luxury')}
-              className={selectedTemplate === 'luxury' ? 'bg-gradient-to-r from-[hsl(0_0%_8%)] to-[hsl(25_20%_10%)] text-[hsl(45_100%_70%)]' : ''}
+              className={selectedTemplate === 'luxury' ? 'bg-gradient-to-r from-[hsl(0_0%_0%)] to-[hsl(30_40%_25%)] text-[hsl(45_100%_70%)]' : ''}
               data-testid="button-template-luxury"
             >
               Luxury Elite

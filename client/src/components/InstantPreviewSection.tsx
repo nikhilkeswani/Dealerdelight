@@ -152,7 +152,7 @@ export default function InstantPreviewSection() {
             </div>
 
             {/* Website Preview */}
-            <div className="bg-white">
+            <div className={selectedTemplate === 'luxury' ? '' : 'bg-white'}>
               {/* Header */}
               <div className={`border-b px-6 py-4 flex items-center justify-between ${currentStyle.headerBg} ${currentStyle.headerText}`}>
                 <div className="flex items-center gap-2">

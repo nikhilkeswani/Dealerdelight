@@ -23,18 +23,18 @@ export default function InstantPreviewSection() {
   const templateStyles = {
     luxury: {
       name: "Luxury Elite",
-      headerBg: "bg-[hsl(0_0%_8%)]",
+      headerBg: "bg-gradient-to-r from-[hsl(0_0%_8%)] to-[hsl(25_20%_10%)]",
       headerText: "text-white",
-      logoBg: "bg-[hsl(45_100%_65%)]/30",
-      heroBg: "bg-gradient-to-br from-[hsl(0_0%_12%)] to-[hsl(0_0%_8%)]",
-      heroTitle: "text-[hsl(45_100%_65%)]",
+      logoBg: "bg-gradient-to-br from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)]/40",
+      heroBg: "bg-gradient-to-br from-[hsl(0_0%_10%)] to-[hsl(25_25%_8%)]",
+      heroTitle: "bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent",
       heroText: "text-gray-300",
-      ctaBg: "bg-[hsl(45_100%_65%)]",
+      ctaBg: "bg-gradient-to-r from-[hsl(45_100%_65%)] to-[hsl(35_90%_50%)]",
       ctaText: "text-black",
       cardBg: "bg-[hsl(0_0%_12%)]",
       cardBorder: "border-[hsl(45_100%_65%)]/20",
-      priceColor: "text-[hsl(45_100%_65%)]",
-      footerBg: "bg-[hsl(0_0%_5%)]",
+      priceColor: "bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent",
+      footerBg: "bg-gradient-to-r from-[hsl(0_0%_6%)] to-[hsl(25_20%_8%)]",
       footerText: "text-gray-400"
     },
     professional: {
@@ -113,7 +113,7 @@ export default function InstantPreviewSection() {
             <Button
               variant={selectedTemplate === 'luxury' ? 'default' : 'outline'}
               onClick={() => setSelectedTemplate('luxury')}
-              className={selectedTemplate === 'luxury' ? 'bg-[hsl(0_0%_8%)] text-[hsl(45_100%_65%)] hover:bg-[hsl(0_0%_8%)]/90' : ''}
+              className={selectedTemplate === 'luxury' ? 'bg-gradient-to-r from-[hsl(0_0%_8%)] to-[hsl(25_20%_10%)] text-[hsl(45_100%_70%)]' : ''}
               data-testid="button-template-luxury"
             >
               Luxury Elite
@@ -183,7 +183,7 @@ export default function InstantPreviewSection() {
 
               {/* Sample Vehicle Card */}
               <div className="px-6 py-8">
-                <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'text-[hsl(45_100%_65%)]' : selectedTemplate === 'professional' ? 'bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
+                <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent' : selectedTemplate === 'professional' ? 'bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <div className="aspect-video bg-muted flex items-center justify-center">

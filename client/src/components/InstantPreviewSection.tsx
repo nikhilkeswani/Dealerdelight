@@ -4,8 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Sparkles, ArrowRight } from "lucide-react";
 
+type TemplateType = 'luxury' | 'professional' | 'dynamic';
+
 export default function InstantPreviewSection() {
   const [dealershipName, setDealershipName] = useState("");
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateType>('professional');
   
   const displayName = dealershipName.trim() || "Your Dealership";
   
@@ -16,6 +19,59 @@ export default function InstantPreviewSection() {
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '') || 'yourdealership';
+
+  const templateStyles = {
+    luxury: {
+      name: "Premium Luxury",
+      headerBg: "bg-[hsl(0_0%_8%)]",
+      headerText: "text-white",
+      logoBg: "bg-[hsl(45_100%_65%)]/30",
+      heroBg: "bg-gradient-to-br from-[hsl(0_0%_12%)] to-[hsl(0_0%_8%)]",
+      heroTitle: "text-[hsl(45_100%_65%)]",
+      heroText: "text-gray-300",
+      ctaBg: "bg-[hsl(45_100%_65%)]",
+      ctaText: "text-black",
+      cardBg: "bg-[hsl(0_0%_12%)]",
+      cardBorder: "border-[hsl(45_100%_65%)]/20",
+      priceColor: "text-[hsl(45_100%_65%)]",
+      footerBg: "bg-[hsl(0_0%_5%)]",
+      footerText: "text-gray-400"
+    },
+    professional: {
+      name: "Clean Professional",
+      headerBg: "bg-[hsl(210_100%_45%)]",
+      headerText: "text-white",
+      logoBg: "bg-white/20",
+      heroBg: "bg-gradient-to-br from-[hsl(210_100%_96%)] to-[hsl(210_100%_92%)]",
+      heroTitle: "text-[hsl(210_100%_40%)]",
+      heroText: "text-[hsl(215_15%_40%)]",
+      ctaBg: "bg-[hsl(210_100%_45%)]",
+      ctaText: "text-white",
+      cardBg: "bg-white",
+      cardBorder: "border-[hsl(210_20%_88%)]",
+      priceColor: "text-[hsl(210_100%_45%)]",
+      footerBg: "bg-[hsl(210_20%_96%)]",
+      footerText: "text-[hsl(215_15%_50%)]"
+    },
+    dynamic: {
+      name: "Bold & Dynamic",
+      headerBg: "bg-gradient-to-r from-[hsl(25_95%_55%)] to-[hsl(190_95%_55%)]",
+      headerText: "text-white",
+      logoBg: "bg-white/20",
+      heroBg: "bg-gradient-to-br from-[hsl(25_95%_95%)] to-[hsl(190_95%_95%)]",
+      heroTitle: "bg-gradient-to-r from-[hsl(25_95%_50%)] to-[hsl(190_95%_50%)] bg-clip-text text-transparent",
+      heroText: "text-[hsl(220_10%_40%)]",
+      ctaBg: "bg-gradient-to-r from-[hsl(25_95%_55%)] to-[hsl(190_95%_55%)]",
+      ctaText: "text-white",
+      cardBg: "bg-white",
+      cardBorder: "border-[hsl(25_95%_55%)]/20",
+      priceColor: "bg-gradient-to-r from-[hsl(25_95%_50%)] to-[hsl(190_95%_50%)] bg-clip-text text-transparent",
+      footerBg: "bg-gradient-to-r from-[hsl(25_95%_96%)] to-[hsl(190_95%_96%)]",
+      footerText: "text-[hsl(220_10%_50%)]"
+    }
+  };
+
+  const currentStyle = templateStyles[selectedTemplate];
 
   const scrollToSignup = () => {
     const signupSection = document.getElementById('signup-section');
@@ -52,6 +108,34 @@ export default function InstantPreviewSection() {
             />
           </div>
 
+          {/* Template Switcher */}
+          <div className="flex justify-center gap-3 mb-6">
+            <Button
+              variant={selectedTemplate === 'luxury' ? 'default' : 'outline'}
+              onClick={() => setSelectedTemplate('luxury')}
+              className={selectedTemplate === 'luxury' ? 'bg-[hsl(0_0%_8%)] text-[hsl(45_100%_65%)] hover:bg-[hsl(0_0%_8%)]/90' : ''}
+              data-testid="button-template-luxury"
+            >
+              Premium Luxury
+            </Button>
+            <Button
+              variant={selectedTemplate === 'professional' ? 'default' : 'outline'}
+              onClick={() => setSelectedTemplate('professional')}
+              className={selectedTemplate === 'professional' ? 'bg-[hsl(210_100%_45%)]' : ''}
+              data-testid="button-template-professional"
+            >
+              Clean Professional
+            </Button>
+            <Button
+              variant={selectedTemplate === 'dynamic' ? 'default' : 'outline'}
+              onClick={() => setSelectedTemplate('dynamic')}
+              className={selectedTemplate === 'dynamic' ? 'bg-gradient-to-r from-[hsl(25_95%_55%)] to-[hsl(190_95%_55%)]' : ''}
+              data-testid="button-template-dynamic"
+            >
+              Bold & Dynamic
+            </Button>
+          </div>
+
           <Card className="overflow-hidden shadow-2xl border-2" data-testid="card-preview-mockup">
             {/* Browser Chrome */}
             <div className="bg-muted/50 border-b px-4 py-2 flex items-center gap-2">
@@ -70,9 +154,9 @@ export default function InstantPreviewSection() {
             {/* Website Preview */}
             <div className="bg-white">
               {/* Header */}
-              <div className="border-b px-6 py-4 flex items-center justify-between bg-primary text-primary-foreground">
+              <div className={`border-b px-6 py-4 flex items-center justify-between ${currentStyle.headerBg} ${currentStyle.headerText}`}>
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">
+                  <div className={`h-8 w-8 rounded-full ${currentStyle.logoBg} flex items-center justify-center font-bold text-sm`}>
                     {displayName.charAt(0).toUpperCase()}
                   </div>
                   <span className="font-bold text-lg">{displayName}</span>
@@ -85,63 +169,63 @@ export default function InstantPreviewSection() {
               </div>
 
               {/* Hero Section */}
-              <div className="bg-gradient-to-br from-primary/10 to-accent/10 px-6 py-12 text-center">
-                <h1 className="font-bold text-3xl md:text-4xl mb-4 gradient-text-blue-purple">
+              <div className={`${currentStyle.heroBg} px-6 py-12 text-center`}>
+                <h1 className={`font-bold text-3xl md:text-4xl mb-4 ${currentStyle.heroTitle}`}>
                   Welcome to {displayName}
                 </h1>
-                <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-6">
+                <p className={`${currentStyle.heroText} text-lg max-w-2xl mx-auto mb-6`}>
                   Your trusted partner for quality vehicles
                 </p>
-                <div className="inline-block bg-primary text-primary-foreground px-6 py-2 rounded-md text-sm font-semibold">
+                <div className={`inline-block ${currentStyle.ctaBg} ${currentStyle.ctaText} px-6 py-2 rounded-md text-sm font-semibold`}>
                   Browse Inventory
                 </div>
               </div>
 
               {/* Sample Vehicle Card */}
               <div className="px-6 py-8">
-                <h3 className="font-semibold text-xl mb-4">Featured Vehicles</h3>
+                <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'text-[hsl(45_100%_65%)]' : selectedTemplate === 'professional' ? 'text-[hsl(210_100%_45%)]' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="border rounded-lg overflow-hidden hover-elevate">
+                  <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <div className="aspect-video bg-muted flex items-center justify-center">
                       <div className="text-center text-muted-foreground text-sm">
                         <div className="font-semibold">2024 BMW M3</div>
                         <div className="text-xs">Competition</div>
                       </div>
                     </div>
-                    <div className="p-3 bg-card">
-                      <div className="font-bold text-primary">$82,900</div>
-                      <div className="text-xs text-muted-foreground">1,200 mi • Automatic</div>
+                    <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className={`font-bold ${currentStyle.priceColor}`}>$82,900</div>
+                      <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>1,200 mi • Automatic</div>
                     </div>
                   </div>
-                  <div className="border rounded-lg overflow-hidden hover-elevate">
+                  <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <div className="aspect-video bg-muted flex items-center justify-center">
                       <div className="text-center text-muted-foreground text-sm">
                         <div className="font-semibold">2023 Mercedes</div>
                         <div className="text-xs">C-Class</div>
                       </div>
                     </div>
-                    <div className="p-3 bg-card">
-                      <div className="font-bold text-primary">$54,500</div>
-                      <div className="text-xs text-muted-foreground">8,500 mi • Hybrid</div>
+                    <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className={`font-bold ${currentStyle.priceColor}`}>$54,500</div>
+                      <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>8,500 mi • Hybrid</div>
                     </div>
                   </div>
-                  <div className="border rounded-lg overflow-hidden hover-elevate">
+                  <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <div className="aspect-video bg-muted flex items-center justify-center">
                       <div className="text-center text-muted-foreground text-sm">
                         <div className="font-semibold">2024 Audi Q5</div>
                         <div className="text-xs">Premium</div>
                       </div>
                     </div>
-                    <div className="p-3 bg-card">
-                      <div className="font-bold text-primary">$49,900</div>
-                      <div className="text-xs text-muted-foreground">2,100 mi • Automatic</div>
+                    <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className={`font-bold ${currentStyle.priceColor}`}>$49,900</div>
+                      <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>2,100 mi • Automatic</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Footer */}
-              <div className="border-t px-6 py-4 bg-muted/30 text-center text-sm text-muted-foreground">
+              <div className={`border-t px-6 py-4 ${currentStyle.footerBg} text-center text-sm ${currentStyle.footerText}`}>
                 © 2024 {displayName}. All rights reserved.
               </div>
             </div>
@@ -151,7 +235,7 @@ export default function InstantPreviewSection() {
             <Button
               size="lg"
               onClick={scrollToSignup}
-              className="gradient-bg text-white text-lg font-semibold shadow-xl hover:shadow-2xl transition-all"
+              className="gradient-bg text-white px-10 py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
               data-testid="button-create-website"
             >
               Create My Full Website

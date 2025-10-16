@@ -2,10 +2,13 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Package, BarChart, Globe, TrendingUp, DollarSign, Mail, Phone, Eye } from "lucide-react";
-import carImage1 from "@assets/stock_images/luxury_sedan_car_bmw_092ebb06.jpg";
-import carImage2 from "@assets/stock_images/luxury_sedan_car_bmw_6073f521.jpg";
-import carImage3 from "@assets/stock_images/luxury_sedan_car_bmw_cdd34752.jpg";
-import carImage4 from "@assets/stock_images/luxury_sedan_car_bmw_1b525f1c.jpg";
+// Vehicle images for inventory display
+const vehicleImages = {
+  bmw3Series: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80",
+  mercedesCClass: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80",
+  audiA4: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format&fit=crop&q=80",
+  bmwX5: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&auto=format&fit=crop&q=80"
+};
 
 const tabs = [
   { id: "crm", label: "CRM Dashboard", icon: Users },
@@ -128,7 +131,7 @@ export default function PlatformDemo() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={carImage1} alt="2023 BMW 3 Series" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.bmw3Series} alt="2023 BMW 3 Series" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2023 BMW 3 Series</div>
@@ -143,7 +146,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={carImage2} alt="2024 Mercedes C-Class" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.mercedesCClass} alt="2024 Mercedes C-Class" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2024 Mercedes C-Class</div>
@@ -158,7 +161,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={carImage3} alt="2023 Audi A4" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.audiA4} alt="2023 Audi A4" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2023 Audi A4</div>
@@ -173,7 +176,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={carImage4} alt="2024 BMW X5" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.bmwX5} alt="2024 BMW X5" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2024 BMW X5</div>
@@ -281,38 +284,82 @@ export default function PlatformDemo() {
               <Card className="p-8 md:p-10 shadow-2xl border-2" data-testid="demo-website">
                 <h3 className="text-2xl font-semibold mb-6 text-foreground">Your Dealership Website</h3>
                 
-                <div className="bg-gradient-to-br from-muted/30 to-card rounded-2xl p-6 border-2 border-primary/20">
-                  {/* Browser Bar */}
-                  <div className="flex items-center gap-2 mb-4 pb-3 border-b border-border/50">
+                <div className="bg-background rounded-2xl overflow-hidden border-2 border-border shadow-lg">
+                  {/* Browser Chrome */}
+                  <div className="bg-muted/50 border-b px-4 py-2 flex items-center gap-2">
                     <div className="flex gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-destructive/40"></div>
-                      <div className="w-3 h-3 rounded-full bg-primary-purple/40"></div>
-                      <div className="w-3 h-3 rounded-full bg-success/40"></div>
+                      <div className="h-3 w-3 rounded-full bg-red-500/60"></div>
+                      <div className="h-3 w-3 rounded-full bg-yellow-500/60"></div>
+                      <div className="h-3 w-3 rounded-full bg-green-500/60"></div>
                     </div>
-                    <div className="flex-1 bg-muted/50 rounded-lg px-3 py-1.5 text-sm text-muted-foreground">
-                      yourdealer ship.com
+                    <div className="flex-1 mx-4">
+                      <div className="bg-background/80 rounded px-3 py-1 text-xs text-muted-foreground">
+                        yourdealership.dealerdelight.com
+                      </div>
                     </div>
                   </div>
 
                   {/* Website Content */}
-                  <div className="space-y-4">
-                    <div className="h-32 bg-gradient-to-r from-primary/20 to-primary-purple/20 rounded-xl flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="text-2xl font-bold gradient-text-blue-purple mb-2">Premium Auto Sales</div>
-                        <div className="text-sm text-muted-foreground">Find Your Dream Car Today</div>
+                  <div className="bg-white">
+                    {/* Header */}
+                    <div className="bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] px-6 py-4 flex items-center justify-between text-white border-b">
+                      <div className="flex items-center gap-2">
+                        <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">
+                          P
+                        </div>
+                        <span className="font-bold text-lg">Premium Auto</span>
+                      </div>
+                      <div className="hidden md:flex gap-4 text-sm">
+                        <span>Inventory</span>
+                        <span>About</span>
+                        <span>Contact</span>
+                      </div>
+                    </div>
+
+                    {/* Hero */}
+                    <div className="bg-gradient-to-br from-primary/10 to-primary-purple/10 px-6 py-12 text-center">
+                      <h1 className="font-bold text-3xl mb-3 gradient-text-blue-purple">
+                        Find Your Dream Car Today
+                      </h1>
+                      <p className="text-muted-foreground text-sm mb-4 max-w-md mx-auto">
+                        Explore our premium selection of quality vehicles
+                      </p>
+                      <div className="inline-block bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] text-white px-6 py-2 rounded-md text-sm font-semibold">
+                        View Inventory
                       </div>
                     </div>
                     
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
-                        <img src={carImage1} alt="Featured vehicle" className="w-full h-full object-cover" />
+                    {/* Vehicle Grid */}
+                    <div className="px-6 py-8 bg-white">
+                      <h3 className="font-semibold text-lg mb-4 gradient-text-blue-purple">Featured Vehicles</h3>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="border-2 border-border rounded-lg overflow-hidden">
+                          <img src={vehicleImages.bmw3Series} alt="BMW 3 Series" className="w-full aspect-video object-cover" />
+                          <div className="p-2 bg-card">
+                            <div className="text-xs font-semibold mb-1">2023 BMW 3 Series</div>
+                            <div className="text-sm font-bold gradient-text-blue-purple">€45,000</div>
+                          </div>
+                        </div>
+                        <div className="border-2 border-border rounded-lg overflow-hidden">
+                          <img src={vehicleImages.mercedesCClass} alt="Mercedes C-Class" className="w-full aspect-video object-cover" />
+                          <div className="p-2 bg-card">
+                            <div className="text-xs font-semibold mb-1">2024 Mercedes C-Class</div>
+                            <div className="text-sm font-bold gradient-text-blue-purple">€52,900</div>
+                          </div>
+                        </div>
+                        <div className="border-2 border-border rounded-lg overflow-hidden">
+                          <img src={vehicleImages.audiA4} alt="Audi A4" className="w-full aspect-video object-cover" />
+                          <div className="p-2 bg-card">
+                            <div className="text-xs font-semibold mb-1">2023 Audi A4</div>
+                            <div className="text-sm font-bold gradient-text-blue-purple">€48,500</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
-                        <img src={carImage2} alt="Featured vehicle" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="aspect-square bg-muted rounded-lg overflow-hidden border border-border/30">
-                        <img src={carImage3} alt="Featured vehicle" className="w-full h-full object-cover" />
-                      </div>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] px-6 py-3 text-center text-white text-xs border-t">
+                      © 2024 Premium Auto. All rights reserved.
                     </div>
                   </div>
                 </div>

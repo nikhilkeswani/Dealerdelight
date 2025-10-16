@@ -7,7 +7,7 @@ const vehicleImages = {
   bmw3Series: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80",
   mercedesCClass: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80",
   audiA4: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format&fit=crop&q=80",
-  bmwX5: "https://images.unsplash.com/photo-1627454820516-eaa96aa0e0c6?w=600&auto=format&fit=crop&q=80"
+  bmwX5: "@assets/Screenshot_16-10-2025_224110_www.bmw.ie.jpeg"
 };
 
 const tabs = [

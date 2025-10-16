@@ -186,37 +186,37 @@ export default function InstantPreviewSection() {
                 <h3 className={`font-semibold text-xl mb-4 ${selectedTemplate === 'luxury' ? 'bg-gradient-to-r from-[hsl(45_100%_70%)] to-[hsl(35_90%_50%)] bg-clip-text text-transparent' : selectedTemplate === 'professional' ? 'bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] bg-clip-text text-transparent' : 'text-[hsl(25_95%_55%)]'}`}>Featured Vehicles</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
-                    <div className="aspect-video bg-muted flex items-center justify-center">
-                      <div className="text-center text-muted-foreground text-sm">
-                        <div className="font-semibold">2024 BMW M3</div>
-                        <div className="text-xs">Competition</div>
-                      </div>
-                    </div>
+                    <img 
+                      src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80" 
+                      alt="2024 BMW M3"
+                      className="aspect-video w-full object-cover"
+                    />
                     <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className="font-semibold text-sm mb-1">2024 BMW M3</div>
                       <div className={`font-bold ${currentStyle.priceColor}`}>$82,900</div>
                       <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>1,200 mi • Automatic</div>
                     </div>
                   </div>
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
-                    <div className="aspect-video bg-muted flex items-center justify-center">
-                      <div className="text-center text-muted-foreground text-sm">
-                        <div className="font-semibold">2023 Mercedes</div>
-                        <div className="text-xs">C-Class</div>
-                      </div>
-                    </div>
+                    <img 
+                      src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80" 
+                      alt="2023 Mercedes C-Class"
+                      className="aspect-video w-full object-cover"
+                    />
                     <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className="font-semibold text-sm mb-1">2023 Mercedes C-Class</div>
                       <div className={`font-bold ${currentStyle.priceColor}`}>$54,500</div>
                       <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>8,500 mi • Hybrid</div>
                     </div>
                   </div>
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
-                    <div className="aspect-video bg-muted flex items-center justify-center">
-                      <div className="text-center text-muted-foreground text-sm">
-                        <div className="font-semibold">2024 Audi Q5</div>
-                        <div className="text-xs">Premium</div>
-                      </div>
-                    </div>
+                    <img 
+                      src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format&fit=crop&q=80" 
+                      alt="2024 Audi Q5"
+                      className="aspect-video w-full object-cover"
+                    />
                     <div className={`p-3 ${currentStyle.cardBg}`}>
+                      <div className="font-semibold text-sm mb-1">2024 Audi Q5</div>
                       <div className={`font-bold ${currentStyle.priceColor}`}>$49,900</div>
                       <div className={`text-xs ${selectedTemplate === 'luxury' ? 'text-gray-400' : 'text-muted-foreground'}`}>2,100 mi • Automatic</div>
                     </div>

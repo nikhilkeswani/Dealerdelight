@@ -7,7 +7,7 @@ const vehicleImages = {
   bmw3Series: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80",
   mercedesCClass: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80",
   audiA4: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format&fit=crop&q=80",
-  bmwX5: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&auto=format&fit=crop&q=80"
+  bmwX5: "https://images.unsplash.com/photo-1627454820516-eaa96aa0e0c6?w=600&auto=format&fit=crop&q=80"
 };
 
 const tabs = [
@@ -302,14 +302,14 @@ export default function PlatformDemo() {
                   {/* Website Content */}
                   <div className="bg-white">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] px-6 py-4 flex items-center justify-between text-white border-b">
+                    <div className="bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] px-4 py-2 flex items-center justify-between text-white border-b">
                       <div className="flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">
+                        <div className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">
                           P
                         </div>
-                        <span className="font-bold text-lg">Premium Auto</span>
+                        <span className="font-bold text-sm">Premium Auto</span>
                       </div>
-                      <div className="hidden md:flex gap-4 text-sm">
+                      <div className="hidden md:flex gap-3 text-xs">
                         <span>Inventory</span>
                         <span>About</span>
                         <span>Contact</span>
@@ -317,49 +317,37 @@ export default function PlatformDemo() {
                     </div>
 
                     {/* Hero */}
-                    <div className="bg-gradient-to-br from-primary/10 to-primary-purple/10 px-6 py-12 text-center">
-                      <h1 className="font-bold text-3xl mb-3 gradient-text-blue-purple">
+                    <div className="bg-gradient-to-br from-primary/10 to-primary-purple/10 px-4 py-4 text-center">
+                      <h1 className="font-bold text-lg mb-1 gradient-text-blue-purple">
                         Find Your Dream Car Today
                       </h1>
-                      <p className="text-muted-foreground text-sm mb-4 max-w-md mx-auto">
+                      <p className="text-muted-foreground text-xs mb-2 max-w-md mx-auto">
                         Explore our premium selection of quality vehicles
                       </p>
-                      <div className="inline-block bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] text-white px-6 py-2 rounded-md text-sm font-semibold">
+                      <div className="inline-block bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] text-white px-3 py-1 rounded-md text-xs font-semibold">
                         View Inventory
                       </div>
                     </div>
                     
                     {/* Vehicle Grid */}
-                    <div className="px-6 py-8 bg-white">
-                      <h3 className="font-semibold text-lg mb-4 gradient-text-blue-purple">Featured Vehicles</h3>
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="border-2 border-border rounded-lg overflow-hidden">
+                    <div className="px-4 py-3 pb-4 bg-white">
+                      <h3 className="font-semibold text-sm mb-2 gradient-text-blue-purple">Featured Vehicles</h3>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="border border-border rounded-lg overflow-hidden">
                           <img src={vehicleImages.bmw3Series} alt="BMW 3 Series" className="w-full aspect-video object-cover" />
-                          <div className="p-2 bg-card">
-                            <div className="text-xs font-semibold mb-1">2023 BMW 3 Series</div>
-                            <div className="text-sm font-bold gradient-text-blue-purple">€45,000</div>
+                          <div className="p-1.5 bg-card">
+                            <div className="text-[10px] font-semibold mb-0.5">2023 BMW 3 Series</div>
+                            <div className="text-xs font-bold gradient-text-blue-purple">€45,000</div>
                           </div>
                         </div>
-                        <div className="border-2 border-border rounded-lg overflow-hidden">
+                        <div className="border border-border rounded-lg overflow-hidden">
                           <img src={vehicleImages.mercedesCClass} alt="Mercedes C-Class" className="w-full aspect-video object-cover" />
-                          <div className="p-2 bg-card">
-                            <div className="text-xs font-semibold mb-1">2024 Mercedes C-Class</div>
-                            <div className="text-sm font-bold gradient-text-blue-purple">€52,900</div>
-                          </div>
-                        </div>
-                        <div className="border-2 border-border rounded-lg overflow-hidden">
-                          <img src={vehicleImages.audiA4} alt="Audi A4" className="w-full aspect-video object-cover" />
-                          <div className="p-2 bg-card">
-                            <div className="text-xs font-semibold mb-1">2023 Audi A4</div>
-                            <div className="text-sm font-bold gradient-text-blue-purple">€48,500</div>
+                          <div className="p-1.5 bg-card">
+                            <div className="text-[10px] font-semibold mb-0.5">2024 Mercedes C-Class</div>
+                            <div className="text-xs font-bold gradient-text-blue-purple">€52,900</div>
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    {/* Footer */}
-                    <div className="bg-gradient-to-r from-[hsl(220_85%_60%)] to-[hsl(260_75%_65%)] px-6 py-3 text-center text-white text-xs border-t">
-                      © 2024 Premium Auto. All rights reserved.
                     </div>
                   </div>
                 </div>

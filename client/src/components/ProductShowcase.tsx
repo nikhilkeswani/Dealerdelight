@@ -8,13 +8,15 @@ const features = [
     icon: Palette,
     title: "Beautiful Templates",
     description: "Launch your dealership website in minutes with professionally designed templates built for conversion.",
-    image: dashboardImage
+    image: dashboardImage,
+    altText: "Auto dealership website builder dashboard showing professional template designs"
   },
   {
     icon: Package,
     title: "Smart Inventory",
     description: "Manage your entire vehicle inventory with automatic photo optimization and real-time updates across all platforms.",
-    image: analyticsImage
+    image: analyticsImage,
+    altText: "Auto dealership inventory management system with vehicle listings and analytics"
   },
   {
     icon: Users,
@@ -57,7 +59,7 @@ export default function ProductShowcase() {
               <div className="aspect-video overflow-hidden bg-muted/30">
                 <img 
                   src={feature.image} 
-                  alt={feature.title}
+                  alt={feature.altText || feature.title}
                   className="w-full h-full object-cover"
                 />
               </div>

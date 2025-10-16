@@ -52,7 +52,7 @@ export default function TemplatesSection() {
               <div className="relative aspect-video overflow-hidden bg-card">
                 <img 
                   src={template.image} 
-                  alt={template.name}
+                  alt={`Premium auto dealership website template - ${template.name} design for car dealers`}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">

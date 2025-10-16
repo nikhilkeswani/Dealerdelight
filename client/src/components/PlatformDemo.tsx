@@ -133,7 +133,7 @@ export default function PlatformDemo() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={vehicleImages.bmw3Series} alt="2023 BMW 3 Series" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.bmw3Series} alt="Auto dealership inventory management showing 2023 BMW 3 Series luxury sedan" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2023 BMW 3 Series</div>
@@ -148,7 +148,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={vehicleImages.mercedesCClass} alt="2024 Mercedes C-Class" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.mercedesCClass} alt="Auto dealership inventory management showing 2024 Mercedes C-Class premium vehicle" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2024 Mercedes C-Class</div>
@@ -163,7 +163,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={vehicleImages.audiA4} alt="2023 Audi A4" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.audiA4} alt="Auto dealership inventory management showing 2023 Audi A4 executive car" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2023 Audi A4</div>
@@ -178,7 +178,7 @@ export default function PlatformDemo() {
 
                   <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
-                      <img src={vehicleImages.bmwX5} alt="2024 BMW X5" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={vehicleImages.bmwX5} alt="Auto dealership inventory management showing 2024 BMW X5 luxury SUV" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="p-4">
                       <div className="font-semibold text-foreground mb-1">2024 BMW X5</div>
@@ -336,14 +336,14 @@ export default function PlatformDemo() {
                       <h3 className="font-semibold text-sm mb-2 gradient-text-blue-purple">Featured Vehicles</h3>
                       <div className="grid grid-cols-2 gap-2">
                         <div className="border border-border rounded-lg overflow-hidden">
-                          <img src={vehicleImages.bmw3Series} alt="BMW 3 Series" className="w-full aspect-video object-cover" />
+                          <img src={vehicleImages.bmw3Series} alt="Auto dealership website builder preview showing BMW 3 Series in featured vehicle showcase" className="w-full aspect-video object-cover" />
                           <div className="p-1.5 bg-card">
                             <div className="text-[10px] font-semibold mb-0.5">2023 BMW 3 Series</div>
                             <div className="text-xs font-bold gradient-text-blue-purple">€45,000</div>
                           </div>
                         </div>
                         <div className="border border-border rounded-lg overflow-hidden">
-                          <img src={vehicleImages.mercedesCClass} alt="Mercedes C-Class" className="w-full aspect-video object-cover" />
+                          <img src={vehicleImages.mercedesCClass} alt="Auto dealership website builder preview showing Mercedes C-Class in featured vehicle showcase" className="w-full aspect-video object-cover" />
                           <div className="p-1.5 bg-card">
                             <div className="text-[10px] font-semibold mb-0.5">2024 Mercedes C-Class</div>
                             <div className="text-xs font-bold gradient-text-blue-purple">€52,900</div>

@@ -188,7 +188,7 @@ export default function InstantPreviewSection() {
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <img 
                       src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80" 
-                      alt="2024 BMW M3"
+                      alt="Live dealership website preview featuring 2024 BMW M3 in inventory showcase"
                       className="aspect-video w-full object-cover"
                     />
                     <div className={`p-3 ${currentStyle.cardBg}`}>
@@ -200,7 +200,7 @@ export default function InstantPreviewSection() {
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <img 
                       src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80" 
-                      alt="2023 Mercedes C-Class"
+                      alt="Live dealership website preview featuring 2023 Mercedes C-Class luxury vehicle"
                       className="aspect-video w-full object-cover"
                     />
                     <div className={`p-3 ${currentStyle.cardBg}`}>
@@ -212,7 +212,7 @@ export default function InstantPreviewSection() {
                   <div className={`border ${currentStyle.cardBorder} rounded-lg overflow-hidden hover-elevate`}>
                     <img 
                       src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format&fit=crop&q=80" 
-                      alt="2024 Audi Q5"
+                      alt="Live dealership website preview featuring 2024 Audi Q5 premium SUV"
                       className="aspect-video w-full object-cover"
                     />
                     <div className={`p-3 ${currentStyle.cardBg}`}>

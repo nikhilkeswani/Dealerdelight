@@ -2,10 +2,21 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
+import { useEffect } from "react";
 import DemoTemplates from "@/components/DemoTemplates";
 
 export default function Demo() {
   const [, setLocation] = useLocation();
+
+  // Update page title for SEO when component mounts
+  useEffect(() => {
+    document.title = "Dealership Website Templates - Classic, Luxury, Modern";
+    
+    // Restore homepage title when component unmounts
+    return () => {
+      document.title = "Auto Dealership CRM & Website Software | DealerDelight Ireland";
+    };
+  }, []);
 
   return (
     <div className="min-h-screen">

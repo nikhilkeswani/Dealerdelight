@@ -7,9 +7,9 @@ interface MetaTags {
 
 const metaTagsConfig: Record<string, MetaTags> = {
   '/': {
-    title: 'Auto Dealership CRM & Website Software | DealerDelight Ireland',
-    description: 'Complete dealership management platform for Ireland & Europe. Beautiful websites, powerful CRM, and inventory management for car dealers. €199/month with all features. Book your free demo today.',
-    keywords: 'auto dealership software Ireland, car dealer CRM, dealership website builder, inventory management, Dublin car dealers, European dealership software',
+    title: 'Auto Dealership CRM & Website Software | DealerDelight US, UK & Ireland',
+    description: 'Complete dealership management platform for US, UK & Ireland. Beautiful websites, powerful CRM, and inventory management for car dealers. From $219/month with all features. Book your free demo today.',
+    keywords: 'auto dealership software USA, car dealer CRM United States, dealership website builder America, auto dealer software UK, car dealership CRM United Kingdom, British dealership platform, dealership software Ireland, Dublin car dealers, inventory management',
     ogImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&h=630&fit=crop'
   },
   '/demo': {
@@ -50,8 +50,8 @@ export function injectMetaTags(html: string, path: string, baseUrl: string): str
       "applicationCategory": "BusinessApplication",
       "offers": {
         "@type": "Offer",
-        "price": "199",
-        "priceCurrency": "EUR"
+        "price": "219",
+        "priceCurrency": "USD"
       },
       "description": "${meta.description}",
       "url": "${baseUrl}",
@@ -60,7 +60,21 @@ export function injectMetaTags(html: string, path: string, baseUrl: string): str
         "@type": "Organization",
         "name": "DealerDelight",
         "url": "${baseUrl}"
-      }
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        }
+      ]
     }
     </script>`;
   }

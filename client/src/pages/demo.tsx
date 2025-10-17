@@ -14,7 +14,7 @@ export default function Demo() {
     
     // Restore homepage title when component unmounts
     return () => {
-      document.title = "Auto Dealership CRM & Website Software | DealerDelight Ireland";
+      document.title = "Auto Dealership CRM & Website Software | DealerDelight US, UK & Ireland";
     };
   }, []);
 

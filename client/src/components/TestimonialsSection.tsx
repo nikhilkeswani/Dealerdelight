@@ -10,27 +10,30 @@ const testimonials = [
     role: "Owner, Elite Auto Sales",
     image: testimonial1,
     quote: "DealerDelight transformed our business. We went from 5 online sales per month to 47. The platform pays for itself many times over.",
-    result: "+840% online sales"
+    result: "+840% online sales",
+    altText: "Michael Rodriguez, Owner of Elite Auto Sales dealership using DealerDelight CRM"
   },
   {
     name: "Sarah Chen",
     role: "General Manager, Premium Motors",
     image: testimonial2,
     quote: "Finally, a platform that actually works for car dealers. Our website looks amazing and the CRM keeps our team organized. Worth every penny.",
-    result: "3x more qualified leads"
+    result: "3x more qualified leads",
+    altText: "Sarah Chen, General Manager at Premium Motors auto dealership"
   },
   {
     name: "James Thompson",
     role: "Owner, Thompson Automotive Group",
     image: testimonial3,
     quote: "We saved over $10,000 in the first year by ditching our expensive agency. DealerDelight gives us everything we need at a fraction of the cost.",
-    result: "$10K+ saved annually"
+    result: "$10K+ saved annually",
+    altText: "James Thompson, Owner of Thompson Automotive Group dealership"
   }
 ];
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-28 lg:py-36 bg-muted/30">
+    <section id="testimonials" className="py-20 md:py-28 lg:py-36 bg-muted/30">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-20">
           <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">
@@ -57,7 +60,7 @@ export default function TestimonialsSection() {
               <div className="flex items-center gap-4 mb-6">
                 <img 
                   src={testimonial.image} 
-                  alt={testimonial.name}
+                  alt={testimonial.altText}
                   className="h-12 w-12 rounded-full object-cover"
                 />
                 <div>

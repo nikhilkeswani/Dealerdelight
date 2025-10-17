@@ -24,7 +24,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="#"
+                  href="/#platform-demo"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-features"
                 >
@@ -33,7 +33,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#templates"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-templates"
                 >
@@ -42,7 +42,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#pricing"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-pricing"
                 >
@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="#"
+                  href="/#signup-section"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-help"
                 >
@@ -77,29 +77,29 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#testimonials"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-blog"
                 >
-                  Blog
+                  Success Stories
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#instant-preview"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-guides"
                 >
-                  Guides
+                  Try Free Demo
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="/#signup-section"
                   className="text-background/70 hover:text-background transition-colors text-sm hover-elevate"
                   data-testid="link-api"
                 >
-                  API Docs
+                  Get Started
                 </a>
               </li>
             </ul>
@@ -139,14 +139,14 @@ export default function Footer() {
             </p>
             <div className="flex gap-8">
               <a
-                href="#"
+                href="/#signup-section"
                 className="text-background/60 hover:text-background text-sm transition-colors hover-elevate"
                 data-testid="link-privacy"
               >
                 Privacy Policy
               </a>
               <a
-                href="#"
+                href="/#signup-section"
                 className="text-background/60 hover:text-background text-sm transition-colors hover-elevate"
                 data-testid="link-terms"
               >

@@ -7,15 +7,15 @@ interface MetaTags {
 
 const metaTagsConfig: Record<string, MetaTags> = {
   '/': {
-    title: 'DealerDelight - Modern Websites & CRM for Auto Dealerships',
-    description: 'Transform your auto dealership with DealerDelight. Get a beautiful website, inventory management, and built-in CRM for €199/month. Start your free trial today.',
-    keywords: 'auto dealership software, car dealer websites, dealership CRM, inventory management, dealership templates',
+    title: 'Auto Dealership CRM & Website Software | DealerDelight Ireland',
+    description: 'Complete dealership management platform for Ireland & Europe. Beautiful websites, powerful CRM, and inventory management for car dealers. €199/month with all features. Book your free demo today.',
+    keywords: 'auto dealership software Ireland, car dealer CRM, dealership website builder, inventory management, Dublin car dealers, European dealership software',
     ogImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&h=630&fit=crop'
   },
   '/demo': {
-    title: 'Live Template Previews - DealerDelight',
-    description: 'Explore our three stunning dealership website templates: Classic Pro, Luxury Elite, and Modern Edge. See interactive vehicle inventory displays and choose the perfect design for your dealership.',
-    keywords: 'dealership website templates, car dealer website design, auto dealership themes, inventory showcase',
+    title: 'Dealership Website Templates - Classic, Luxury, Modern',
+    description: 'Preview our professional auto dealership website templates: Classic Pro, Luxury Elite, and Modern Edge. Interactive demos with real vehicle inventory displays. Choose the perfect design for your dealership.',
+    keywords: 'dealership website templates, car dealer website design, auto dealership themes, luxury car websites, modern dealership designs, vehicle inventory showcase',
     ogImage: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=630&fit=crop'
   }
 };
@@ -67,6 +67,7 @@ export function injectMetaTags(html: string, path: string, baseUrl: string): str
   
   const metaTagsHtml = `
     <title>${meta.title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="${meta.description}">
     <meta name="keywords" content="${meta.keywords}">
     

@@ -114,6 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const baseUrl = `${req.protocol}://${req.get('host')}`;
     const currentDate = new Date().toISOString();
     
+    // Only public pages - exclude /admin (password-protected)
     const pages = [
       { url: '/', changefreq: 'weekly', priority: 1.0 },
       { url: '/demo', changefreq: 'weekly', priority: 0.8 }

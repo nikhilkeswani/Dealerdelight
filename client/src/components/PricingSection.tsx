@@ -21,7 +21,7 @@ export default function PricingSection() {
   };
 
   return (
-    <section className="py-16 md:py-24 lg:py-32">
+    <section id="pricing" className="py-16 md:py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-16">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">

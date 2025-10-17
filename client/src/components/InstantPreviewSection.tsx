@@ -81,7 +81,7 @@ export default function InstantPreviewSection() {
   };
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 to-accent/5">
+    <section id="instant-preview" className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 to-accent/5">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">

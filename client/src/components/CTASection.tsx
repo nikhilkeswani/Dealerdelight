@@ -14,7 +14,7 @@ export default function CTASection() {
             Ready to Transform Your Dealership?
           </h3>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Join 500+ dealerships already selling more cars with DealerDelight
+            Start selling more cars online with DealerDelight
           </p>
           <Button 
             size="lg"

@@ -15,7 +15,7 @@ import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       <MobileNav />
       <BackToTop />
       <HeroSection />

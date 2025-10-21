@@ -121,29 +121,6 @@ export default function ResultsSection() {
             </div>
           </Card>
         </div>
-
-        {/* ROI Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="text-center p-6 bg-gradient-to-br from-primary/5 to-primary-purple/5 rounded-2xl border border-primary/20">
-            <div className="text-4xl font-bold gradient-text-blue-purple mb-2">180%</div>
-            <div className="text-sm text-muted-foreground">Increase in Online Sales</div>
-          </div>
-
-          <div className="text-center p-6 bg-gradient-to-br from-accent/5 to-primary/5 rounded-2xl border border-accent/20">
-            <div className="text-4xl font-bold gradient-text-cyan-blue mb-2">$420K</div>
-            <div className="text-sm text-muted-foreground">Average Revenue Increase</div>
-          </div>
-
-          <div className="text-center p-6 bg-gradient-to-br from-primary-purple/5 to-accent-purple/5 rounded-2xl border border-primary-purple/20">
-            <div className="text-4xl font-bold gradient-text-blue-purple mb-2">95%</div>
-            <div className="text-sm text-muted-foreground">Lead Conversion Rate</div>
-          </div>
-
-          <div className="text-center p-6 bg-gradient-to-br from-success/5 to-primary/5 rounded-2xl border border-success/20">
-            <div className="text-4xl font-bold text-success mb-2">2 min</div>
-            <div className="text-sm text-muted-foreground">Average Response Time</div>
-          </div>
-        </div>
       </div>
     </section>
   );

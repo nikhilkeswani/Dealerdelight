@@ -163,7 +163,7 @@ export default function PlatformDemo() {
                     </div>
                   </div>
 
-                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                  <div className="hidden md:block bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
                       <img src={vehicleImages.audiA4} alt="Auto dealership inventory management showing 2023 Audi A4 executive car" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>
@@ -178,7 +178,7 @@ export default function PlatformDemo() {
                     </div>
                   </div>
 
-                  <div className="bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
+                  <div className="hidden md:block bg-card rounded-xl overflow-hidden border-2 border-border hover-elevate transition-all group">
                     <div className="aspect-video bg-muted overflow-hidden relative">
                       <img src={vehicleImages.bmwX5} alt="Auto dealership inventory management showing 2024 BMW X5 luxury SUV" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     </div>

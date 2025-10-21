@@ -85,7 +85,7 @@ export default function SignupSection() {
 
   if (isSubmitted) {
     return (
-      <section id="signup-section" className="py-16 md:py-24 lg:py-32 gradient-bg-subtle">
+      <section id="signup-section" className="py-8 md:py-20 lg:py-28 gradient-bg-subtle">
         <div className="max-w-2xl mx-auto px-6 md:px-8 lg:px-12 text-center">
           <div className="flex justify-center mb-8">
             <div className="h-20 w-20 rounded-full bg-gradient-to-br from-primary to-primary-purple flex items-center justify-center shadow-2xl">

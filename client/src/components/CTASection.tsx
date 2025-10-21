@@ -7,7 +7,7 @@ export default function CTASection() {
   };
 
   return (
-    <section className="py-16 md:py-20 lg:py-24">
+    <section className="py-8 md:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center">
           <h3 className="font-bold text-3xl md:text-4xl lg:text-5xl mb-6 gradient-text-blue-purple">

@@ -33,7 +33,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimonials" className="py-20 md:py-28 lg:py-36 bg-muted/30">
+    <section id="testimonials" className="py-10 md:py-20 lg:py-28 bg-muted/30">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-20">
           <h2 className="font-heading font-semibold text-3xl md:text-4xl lg:text-5xl mb-6">

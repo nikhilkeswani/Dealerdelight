@@ -23,7 +23,7 @@ export default function PlatformDemo() {
   const [activeTab, setActiveTab] = useState("crm");
 
   return (
-    <section id="platform-demo" className="py-16 md:py-24 lg:py-32 gradient-bg-subtle">
+    <section id="platform-demo" className="py-8 md:py-20 lg:py-28 gradient-bg-subtle">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="text-center mb-16">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
@@ -62,61 +62,63 @@ export default function PlatformDemo() {
                 <h3 className="text-2xl font-semibold mb-6 text-foreground">Customer Relationship Management</h3>
                 
                 <div className="space-y-4">
-                  {/* Lead Item */}
-                  <div className="flex items-center justify-between p-4 bg-gradient-to-r from-primary/5 to-primary-purple/5 rounded-xl border border-primary/20 hover-elevate">
+                  {/* Lead Item 1 */}
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between p-4 bg-gradient-to-r from-primary/5 to-primary-purple/5 rounded-xl border border-primary/20 hover-elevate gap-3">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-purple flex items-center justify-center text-white font-semibold">
+                      <div className="w-12 h-12 flex-shrink-0 rounded-full bg-gradient-to-br from-primary to-primary-purple flex items-center justify-center text-white font-semibold">
                         JD
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="font-semibold text-foreground">John Doe</div>
-                        <div className="text-sm text-muted-foreground flex items-center gap-3">
-                          <span className="flex items-center gap-1"><Mail className="h-3 w-3" /> john@example.com</span>
-                          <span className="flex items-center gap-1"><Phone className="h-3 w-3" /> (555) 123-4567</span>
+                        <div className="text-sm text-muted-foreground">
+                          <div className="truncate"><Mail className="h-3 w-3 inline mr-1" /> john@example.com</div>
+                          <div><Phone className="h-3 w-3 inline mr-1" /> (555) 123-4567</div>
                         </div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-sm font-medium text-foreground">Interested in: 2024 BMW X5</div>
-                      <div className="text-xs text-muted-foreground">Last contact: 2 hours ago</div>
+                    <div className="md:text-right md:flex-shrink-0">
+                      <div className="text-sm font-medium text-foreground">2024 BMW X5</div>
+                      <div className="text-xs text-muted-foreground">2 hours ago</div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-4 bg-gradient-to-r from-accent/5 to-primary/5 rounded-xl border border-accent/20 hover-elevate">
+                  {/* Lead Item 2 */}
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between p-4 bg-gradient-to-r from-accent/5 to-primary/5 rounded-xl border border-accent/20 hover-elevate gap-3">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white font-semibold">
+                      <div className="w-12 h-12 flex-shrink-0 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white font-semibold">
                         SM
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="font-semibold text-foreground">Sarah Miller</div>
-                        <div className="text-sm text-muted-foreground flex items-center gap-3">
-                          <span className="flex items-center gap-1"><Mail className="h-3 w-3" /> sarah.m@example.com</span>
-                          <span className="flex items-center gap-1"><Phone className="h-3 w-3" /> (555) 987-6543</span>
+                        <div className="text-sm text-muted-foreground">
+                          <div className="truncate"><Mail className="h-3 w-3 inline mr-1" /> sarah.m@example.com</div>
+                          <div><Phone className="h-3 w-3 inline mr-1" /> (555) 987-6543</div>
                         </div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-sm font-medium text-foreground">Interested in: 2023 Tesla Model 3</div>
-                      <div className="text-xs text-muted-foreground">Last contact: 1 day ago</div>
+                    <div className="md:text-right md:flex-shrink-0">
+                      <div className="text-sm font-medium text-foreground">2023 Tesla Model 3</div>
+                      <div className="text-xs text-muted-foreground">1 day ago</div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-4 bg-gradient-to-r from-primary-purple/5 to-accent-purple/5 rounded-xl border border-primary-purple/20 hover-elevate">
+                  {/* Lead Item 3 */}
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between p-4 bg-gradient-to-r from-primary-purple/5 to-accent-purple/5 rounded-xl border border-primary-purple/20 hover-elevate gap-3">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-purple to-accent-purple flex items-center justify-center text-white font-semibold">
+                      <div className="w-12 h-12 flex-shrink-0 rounded-full bg-gradient-to-br from-primary-purple to-accent-purple flex items-center justify-center text-white font-semibold">
                         RJ
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="font-semibold text-foreground">Robert Johnson</div>
-                        <div className="text-sm text-muted-foreground flex items-center gap-3">
-                          <span className="flex items-center gap-1"><Mail className="h-3 w-3" /> rob.j@example.com</span>
-                          <span className="flex items-center gap-1"><Phone className="h-3 w-3" /> (555) 456-7890</span>
+                        <div className="text-sm text-muted-foreground">
+                          <div className="truncate"><Mail className="h-3 w-3 inline mr-1" /> rob.j@example.com</div>
+                          <div><Phone className="h-3 w-3 inline mr-1" /> (555) 456-7890</div>
                         </div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-sm font-medium text-foreground">Interested in: 2024 Audi Q7</div>
-                      <div className="text-xs text-muted-foreground">Last contact: 3 days ago</div>
+                    <div className="md:text-right md:flex-shrink-0">
+                      <div className="text-sm font-medium text-foreground">2024 Audi Q7</div>
+                      <div className="text-xs text-muted-foreground">3 days ago</div>
                     </div>
                   </div>
                 </div>

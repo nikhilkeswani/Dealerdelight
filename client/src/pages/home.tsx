@@ -1,7 +1,8 @@
 import HeroSection from "@/components/HeroSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import InstantPreviewSection from "@/components/InstantPreviewSection";
-import WhyDealerDelightSection from "@/components/WhyDealerDelightSection";
+import ProblemsSection from "@/components/ProblemsSection";
+import ResultsSection from "@/components/ResultsSection";
 import PlatformDemo from "@/components/PlatformDemo";
 import CTASection from "@/components/CTASection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -20,7 +21,8 @@ export default function Home() {
       <HeroSection />
       <HowItWorksSection />
       <InstantPreviewSection />
-      <WhyDealerDelightSection />
+      <ProblemsSection />
+      <ResultsSection />
       <PlatformDemo />
       <CTASection />
       <TestimonialsSection />

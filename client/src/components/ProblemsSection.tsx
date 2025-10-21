@@ -21,9 +21,9 @@ const problems = [
 
 export default function ProblemsSection() {
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-destructive/5 to-orange-500/5">
+    <section className="py-8 md:py-24 lg:py-32 bg-gradient-to-br from-destructive/5 to-orange-500/5">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 md:mb-16">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6 text-foreground">
             Tired of Expensive, Outdated Dealer Websites?
           </h2>
@@ -32,7 +32,7 @@ export default function ProblemsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 mb-8 md:mb-12">
           {problems.map((problem, index) => (
             <Card 
               key={index}

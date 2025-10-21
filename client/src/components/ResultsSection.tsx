@@ -3,9 +3,9 @@ import { TrendingUp, Clock, Users, DollarSign } from "lucide-react";
 
 export default function ResultsSection() {
   return (
-    <section className="py-16 md:py-24 lg:py-32">
+    <section className="py-8 md:py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 md:mb-16">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
             <span className="text-foreground">From</span>{" "}
             <span className="text-destructive">Struggling</span>
@@ -18,7 +18,7 @@ export default function ResultsSection() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid lg:grid-cols-2 gap-6 md:gap-12 items-center mb-8 md:mb-16">
           {/* Before */}
           <Card className="p-8 bg-gradient-to-br from-muted/50 to-card border-2">
             <div className="text-center mb-6">

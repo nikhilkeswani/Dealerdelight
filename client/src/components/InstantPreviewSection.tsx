@@ -103,7 +103,7 @@ export default function InstantPreviewSection() {
               placeholder="Enter your dealership name (e.g., Mike's Auto Sales)"
               value={dealershipName}
               onChange={(e) => setDealershipName(e.target.value)}
-              className="h-16 text-lg px-6 border-2 focus:border-primary text-center font-semibold"
+              className="h-14 md:h-16 text-lg px-6 border-2 focus:border-primary text-center font-semibold"
               data-testid="input-preview-dealership-name"
             />
           </div>
@@ -235,7 +235,7 @@ export default function InstantPreviewSection() {
             <Button
               size="lg"
               onClick={scrollToSignup}
-              className="gradient-bg text-white px-10 py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+              className="gradient-bg text-white px-10 py-6 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
               data-testid="button-create-website"
             >
               Create My Full Website

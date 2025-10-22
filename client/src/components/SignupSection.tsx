@@ -267,7 +267,7 @@ export default function SignupSection() {
 
               <Button 
                 type="submit" 
-                className="w-full gradient-bg text-white py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+                className="w-full gradient-bg text-white py-6 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
                 disabled={createLeadMutation.isPending}
                 data-testid="button-book-demo"
               >

@@ -3,15 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Check, Sparkles } from "lucide-react";
 
 const features = [
-  "Unlimited vehicle listings",
   "Professional website templates",
   "Built-in CRM & lead management",
+  "Unlimited vehicle listings",
   "Mobile-responsive design",
-  "SEO optimization included",
-  "Automatic inventory sync",
   "Analytics & reporting dashboard",
-  "Email & SMS notifications",
-  "Free SSL & hosting",
   "Priority customer support"
 ];
 
@@ -23,7 +19,7 @@ export default function PricingSection() {
   return (
     <section id="pricing" className="py-8 md:py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
             <span className="gradient-text-blue-purple">Simple Pricing</span>
             <br />
@@ -35,23 +31,29 @@ export default function PricingSection() {
         </div>
         
         <div className="max-w-xl mx-auto">
-          <Card className="p-12 md:p-14 border-2 border-primary/30 shadow-2xl bg-gradient-to-br from-primary/5 to-primary-purple/5" data-testid="card-pricing">
-            <div className="flex justify-center mb-6">
-              <div className="inline-flex items-center gap-2 px-4 py-2 gradient-bg text-white rounded-full text-sm font-semibold">
+          <Card className="p-8 md:p-10 border-2 border-primary/30 shadow-2xl bg-gradient-to-br from-primary/5 to-primary-purple/5" data-testid="card-pricing">
+            <div className="flex justify-center mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-accent to-primary text-white rounded-full text-sm font-semibold shadow-lg">
                 <Sparkles className="h-4 w-4" />
-                Best Value
+                Launch Special
               </div>
             </div>
             
-            <div className="text-center mb-10">
-              <div className="mb-6">
-                <span className="text-6xl md:text-7xl font-bold gradient-text-blue-purple">€199</span>
-                <span className="text-muted-foreground text-2xl">/month</span>
+            <div className="text-center mb-6">
+              <div className="mb-4">
+                <div className="text-sm text-muted-foreground line-through mb-1">Regular Price: €249/month</div>
+                <div>
+                  <span className="text-6xl md:text-7xl font-bold gradient-text-blue-purple">€199</span>
+                  <span className="text-muted-foreground text-2xl">/month</span>
+                </div>
               </div>
-              <p className="text-muted-foreground">All features included. Cancel anytime.</p>
+              <div className="inline-block bg-success/10 text-success px-4 py-2 rounded-lg text-sm font-semibold mb-3">
+                Save €600/year • Lock in forever
+              </div>
+              <p className="text-muted-foreground text-sm">First 50 dealerships only. All features included.</p>
             </div>
             
-            <div className="space-y-4 mb-10">
+            <div className="space-y-3 mb-6">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-center gap-3" data-testid={`feature-item-${index}`}>
                   <div className="flex-shrink-0 h-6 w-6 rounded-full bg-gradient-to-br from-primary to-primary-purple flex items-center justify-center shadow-sm">
@@ -63,15 +65,15 @@ export default function PricingSection() {
             </div>
             
             <Button 
-              className="w-full gradient-bg text-white py-7 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+              className="w-full gradient-bg text-white py-6 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
               onClick={scrollToSignup}
               data-testid="button-start-trial"
             >
               Book My Free Demo
             </Button>
             
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              See how DealerDelight can transform your dealership
+            <p className="text-center text-sm text-muted-foreground mt-4">
+              Early adopters keep €199 rate permanently
             </p>
           </Card>
         </div>

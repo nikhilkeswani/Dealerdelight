@@ -13,12 +13,12 @@ export default function CTASection() {
           <h3 className="font-bold text-3xl md:text-4xl lg:text-5xl mb-6 gradient-text-blue-purple">
             Ready to Transform Your Dealership?
           </h3>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
             Start selling more cars online with DealerDelight
           </p>
           <Button 
             size="lg"
-            className="gradient-bg text-white px-10 py-7 text-lg font-semibold shadow-2xl hover:shadow-3xl transition-all hover:scale-105"
+            className="gradient-bg text-white px-10 py-6 text-lg font-semibold shadow-2xl hover:shadow-3xl transition-all hover:scale-105"
             onClick={scrollToSignup}
             data-testid="button-get-started"
           >

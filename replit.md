@@ -6,6 +6,22 @@ DealerDelight is a modern SaaS platform designed for auto dealerships, providing
 
 ## Recent Changes
 
+**Homepage Mobile Optimization & Introductory Pricing (October 22, 2025) - COMPLETED ✅**
+
+Implemented comprehensive homepage optimizations reducing mobile scrolling by ~20% and launching €199/month introductory pricing strategy:
+
+1. **Pricing Section Overhaul** - Updated to €199 introductory pricing (regular €249) with transparent messaging including strikethrough regular price, "Launch Special" badge, green savings pill showing "Save €600/year • Lock in forever", and "First 50 dealerships only" scarcity messaging. Reduced features from 10 to 6 key differentiators (Professional templates, Built-in CRM, Unlimited listings, Mobile-responsive, Analytics, Priority support). Decreased card padding from p-12/p-14 to p-8/p-10 and tightened spacing throughout.
+
+2. **Button Height Normalization** - Standardized all 6 CTA buttons across homepage to py-6 for visual consistency (Hero, Instant Preview, Pricing, CTA section, Signup). Tests confirmed consistent ~78px height with ~24px padding across all buttons.
+
+3. **Testimonials Spacing** - Reduced excessive header whitespace from mb-20 to mb-12 for tighter visual rhythm.
+
+4. **Instant Preview Responsiveness** - Made input field responsive (h-14 md:h-16) for better mobile sizing while maintaining desktop standards.
+
+5. **CTA Section Tightening** - Reduced spacing mb-10→mb-8 and normalized button padding.
+
+**Impact:** Mobile homepage now requires ~294px less scrolling (~20% reduction) while maintaining full functionality and desktop UX. Honest pricing strategy positions DealerDelight for first 50 dealerships with lock-in guarantee. All changes architect-reviewed and e2e tested on iPhone 13 and desktop viewports.
+
 **Fake Social Proof Removal (October 19, 2025) - COMPLETED ✅**
 
 Removed all fake vanity metrics and claims from homepage to maintain authenticity and credibility before launch:

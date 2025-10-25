@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLeadSchema, insertUserSchema } from "@shared/schema";
-import { sendLeadNotification } from "./email";
+import { sendLeadNotification, sendWelcomeEmail } from "./email";
 import { randomBytes } from "crypto";
 import bcrypt from "bcrypt";
 
@@ -109,6 +109,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create session token
       const token = generateToken();
       userSessions.set(token, user.id);
+      
+      // Send welcome email (don't block on this)
+      try {
+        await sendWelcomeEmail({
+          email: user.email,
+          dealershipName: dealership.name,
+          trialEndsAt: dealership.trialEndsAt,
+        });
+      } catch (emailError) {
+        console.error("Failed to send welcome email:", emailError);
+        // Continue anyway - don't block signup
+      }
       
       // Return user data without password hash
       res.json({ 

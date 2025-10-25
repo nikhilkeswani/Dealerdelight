@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function CTASection() {
-  const scrollToSignup = () => {
-    document.getElementById('signup-section')?.scrollIntoView({ behavior: 'smooth' });
+  const goToSignup = () => {
+    window.location.href = '/signup';
   };
 
   return (
@@ -19,10 +19,10 @@ export default function CTASection() {
           <Button 
             size="lg"
             className="gradient-bg text-white px-10 py-6 text-lg font-semibold shadow-2xl hover:shadow-3xl transition-all hover:scale-105"
-            onClick={scrollToSignup}
+            onClick={goToSignup}
             data-testid="button-get-started"
           >
-            Get Started Today
+            Start Free Trial
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>

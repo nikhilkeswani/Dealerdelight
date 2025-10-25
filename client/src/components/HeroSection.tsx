@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, Users, DollarSign } from "lucide-react";
 
 export default function HeroSection() {
-  const scrollToSignup = () => {
-    document.getElementById('signup-section')?.scrollIntoView({ behavior: 'smooth' });
+  const goToSignup = () => {
+    window.location.href = '/signup';
   };
 
   return (
@@ -27,14 +27,14 @@ export default function HeroSection() {
               <Button 
                 size="lg" 
                 className="gradient-bg text-white px-8 py-6 text-lg font-semibold shadow-2xl hover:shadow-xl transition-all hover:scale-105 group"
-                onClick={scrollToSignup}
+                onClick={goToSignup}
                 data-testid="button-hero-cta"
               >
-                Book My Free Demo
+                Start Free Trial
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
               <p className="text-sm text-muted-foreground">
-                See your complete platform in action
+                14 days free • No credit card required
               </p>
             </div>
           </div>

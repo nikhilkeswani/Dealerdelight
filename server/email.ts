@@ -73,3 +73,51 @@ export async function sendLeadNotification(lead: {
   
   console.log('Email sent successfully:', result);
 }
+
+export async function sendWelcomeEmail(user: {
+  email: string;
+  dealershipName: string;
+  trialEndsAt: Date;
+}) {
+  const { client, fromEmail } = await getUncachableResendClient();
+
+  console.log('Sending welcome email...');
+  console.log('From email:', fromEmail);
+  console.log('To email:', user.email);
+  
+  const trialDays = Math.ceil((user.trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  
+  const result = await client.emails.send({
+    from: fromEmail,
+    to: user.email,
+    subject: `Welcome to DealerDelight, ${user.dealershipName}!`,
+    html: `
+      <h2>Welcome to DealerDelight!</h2>
+      <p>Hi there,</p>
+      <p>Thank you for signing up for DealerDelight! Your dealership website platform is now ready.</p>
+      
+      <h3>Your Trial Details</h3>
+      <p>You have <strong>${trialDays} days</strong> of free access to explore all features.</p>
+      
+      <h3>Next Steps</h3>
+      <ol>
+        <li><a href="https://dealerdelight.com/login">Login to your dashboard</a></li>
+        <li>Choose your website template (Luxury, Classic, or Modern)</li>
+        <li>Add your first vehicle listing</li>
+        <li>Start receiving leads!</li>
+      </ol>
+      
+      <h3>Need Help?</h3>
+      <p>Our support team is here to help you get started. Reply to this email or contact us at support@dealerdelight.com</p>
+      
+      <p>Best regards,<br>The DealerDelight Team</p>
+      
+      <hr>
+      <p style="color: #666; font-size: 12px;">
+        This email was sent because you created an account at DealerDelight.
+      </p>
+    `
+  });
+  
+  console.log('Welcome email sent successfully:', result);
+}

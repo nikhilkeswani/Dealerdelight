@@ -12,8 +12,8 @@ const features = [
 ];
 
 export default function PricingSection() {
-  const scrollToSignup = () => {
-    document.getElementById('signup-section')?.scrollIntoView({ behavior: 'smooth' });
+  const goToSignup = () => {
+    window.location.href = '/signup';
   };
 
   return (
@@ -66,10 +66,10 @@ export default function PricingSection() {
             
             <Button 
               className="w-full gradient-bg text-white py-6 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
-              onClick={scrollToSignup}
+              onClick={goToSignup}
               data-testid="button-start-trial"
             >
-              Book My Free Demo
+              Start Free Trial
             </Button>
             
             <p className="text-center text-sm text-muted-foreground mt-4">

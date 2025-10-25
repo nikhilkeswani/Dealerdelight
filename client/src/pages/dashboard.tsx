@@ -74,7 +74,7 @@ export default function Dashboard() {
 
   const getTrialBannerVariant = () => {
     if (daysRemaining > 3) return "default";
-    if (daysRemaining >= 1) return "warning";
+    if (daysRemaining >= 1) return "default"; // Yellow styling via custom className
     return "destructive";
   };
 
@@ -134,7 +134,7 @@ export default function Dashboard() {
         {dealership && (
           <Alert 
             variant={getTrialBannerVariant()}
-            className="mb-8"
+            className={`mb-8 ${daysRemaining > 0 && daysRemaining <= 3 ? 'border-orange-300 bg-orange-50 text-orange-900' : ''}`}
             data-testid="alert-trial-countdown"
           >
             <Clock className="h-4 w-4" />

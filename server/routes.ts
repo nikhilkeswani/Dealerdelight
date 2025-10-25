@@ -1,12 +1,14 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema } from "@shared/schema";
+import { insertLeadSchema, insertUserSchema } from "@shared/schema";
 import { sendLeadNotification } from "./email";
 import { randomBytes } from "crypto";
+import bcrypt from "bcrypt";
 
 // Simple in-memory session storage (in production, use Redis or database)
 const sessions = new Set<string>();
+const userSessions = new Map<string, string>(); // token -> userId
 
 // Middleware to check admin authentication
 function requireAdmin(req: Request, res: Response, next: NextFunction) {
@@ -19,9 +21,30 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
+// Middleware to check user authentication
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+  const sessionToken = req.headers.authorization?.replace("Bearer ", "");
+  
+  if (!sessionToken || !userSessions.has(sessionToken)) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  
+  // Attach userId to request
+  (req as any).userId = userSessions.get(sessionToken);
+  next();
+}
+
 // Generate a cryptographically secure session token
 function generateToken(): string {
   return randomBytes(32).toString('hex');
+}
+
+// Generate URL-friendly slug from dealership name
+function generateSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -43,6 +66,146 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(401).json({ error: "Invalid password" });
     }
   });
+
+  // POST /api/auth/register - User registration
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const { email, password, dealershipName } = insertUserSchema.parse(req.body);
+      
+      // Check if email already exists
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ error: "Email already registered" });
+      }
+      
+      // Hash password
+      const passwordHash = await bcrypt.hash(password, 10);
+      
+      // Generate slug from dealership name
+      const slug = generateSlug(dealershipName);
+      
+      // Set trial dates (14 days from now)
+      const trialStartsAt = new Date();
+      const trialEndsAt = new Date();
+      trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+      
+      // Create dealership first
+      const dealership = await storage.createDealership({
+        name: dealershipName,
+        slug,
+        templateStyle: 'classic',
+        trialStartsAt,
+        trialEndsAt,
+        subscriptionStatus: 'trial',
+      });
+      
+      // Create user linked to dealership
+      const user = await storage.createUser({
+        email,
+        passwordHash,
+        dealershipId: dealership.id,
+      });
+      
+      // Create session token
+      const token = generateToken();
+      userSessions.set(token, user.id);
+      
+      // Return user data without password hash
+      res.json({ 
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          dealershipId: user.dealershipId,
+        },
+        dealership
+      });
+    } catch (error) {
+      console.error("Registration error:", error);
+      res.status(400).json({ 
+        error: error instanceof Error ? error.message : "Registration failed" 
+      });
+    }
+  });
+
+  // POST /api/auth/login - User login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ error: "Email and password required" });
+      }
+      
+      // Find user by email
+      const user = await storage.getUserByEmail(email);
+      if (!user || !user.passwordHash) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+      
+      // Verify password
+      const isValid = await bcrypt.compare(password, user.passwordHash);
+      if (!isValid) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+      
+      // Get dealership
+      const dealership = user.dealershipId ? await storage.getDealership(user.dealershipId) : null;
+      
+      // Create session
+      const token = generateToken();
+      userSessions.set(token, user.id);
+      
+      res.json({
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          dealershipId: user.dealershipId,
+        },
+        dealership
+      });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  // POST /api/auth/logout - User logout
+  app.post("/api/auth/logout", requireAuth, (req, res) => {
+    const sessionToken = req.headers.authorization?.replace("Bearer ", "");
+    if (sessionToken) {
+      userSessions.delete(sessionToken);
+    }
+    res.json({ success: true });
+  });
+
+  // GET /api/auth/me - Get current user and dealership
+  app.get("/api/auth/me", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      const dealership = user.dealershipId ? await storage.getDealership(user.dealershipId) : null;
+      
+      res.json({
+        user: {
+          id: user.id,
+          email: user.email,
+          dealershipId: user.dealershipId,
+        },
+        dealership
+      });
+    } catch (error) {
+      console.error("Get current user error:", error);
+      res.status(500).json({ error: "Failed to get user data" });
+    }
+  });
+
   // POST /api/leads - Create a new lead and send notification email
   app.post("/api/leads", async (req, res) => {
     try {
@@ -73,6 +236,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(400).json({ 
         error: error instanceof Error ? error.message : "Failed to create lead" 
       });
+    }
+  });
+
+  // PATCH /api/dealerships/:id - Update dealership
+  app.patch("/api/dealerships/:id", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const dealershipId = req.params.id;
+      const { templateStyle, name } = req.body;
+      
+      // Get user to verify ownership
+      const user = await storage.getUser(userId);
+      if (!user || user.dealershipId !== dealershipId) {
+        return res.status(403).json({ error: "Forbidden: You don't own this dealership" });
+      }
+      
+      // Update dealership
+      const updateData: any = {};
+      if (templateStyle) updateData.templateStyle = templateStyle;
+      if (name) {
+        updateData.name = name;
+        updateData.slug = generateSlug(name);
+      }
+      
+      const dealership = await storage.updateDealership(dealershipId, updateData);
+      res.json(dealership);
+    } catch (error) {
+      console.error("Error updating dealership:", error);
+      res.status(500).json({ error: "Failed to update dealership" });
     }
   });
 

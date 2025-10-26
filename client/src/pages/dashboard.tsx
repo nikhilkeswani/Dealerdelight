@@ -7,6 +7,9 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Clock, CheckCircle2, Users, Car } from "lucide-react";
 import { differenceInDays } from "date-fns";
 
+// Testing emails that bypass trial restrictions
+const TESTING_EMAILS = ['test@dealerdelight.com'];
+
 type UserData = {
   user: {
     id: string;
@@ -41,12 +44,13 @@ export default function Dashboard() {
   }, [error, setLocation]);
 
   useEffect(() => {
-    if (data?.dealership) {
+    if (data?.dealership && data?.user) {
       const now = new Date();
       const trialEnds = new Date(data.dealership.trialEndsAt);
+      const isTestingEmail = TESTING_EMAILS.includes(data.user.email.toLowerCase());
       
-      // If trial expired and still in trial status, redirect to upgrade
-      if (trialEnds < now && data.dealership.subscriptionStatus === "trial") {
+      // If trial expired and still in trial status, redirect to upgrade (skip for testing emails)
+      if (!isTestingEmail && trialEnds < now && data.dealership.subscriptionStatus === "trial") {
         setLocation("/upgrade");
       }
     }

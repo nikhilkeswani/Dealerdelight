@@ -10,6 +10,9 @@ import bcrypt from "bcrypt";
 const sessions = new Set<string>();
 const userSessions = new Map<string, string>(); // token -> userId
 
+// Testing emails that bypass trial restrictions
+const TESTING_EMAILS = ['test@dealerdelight.com'];
+
 // Middleware to check admin authentication
 function requireAdmin(req: Request, res: Response, next: NextFunction) {
   const sessionToken = req.headers.authorization?.replace("Bearer ", "");
@@ -84,10 +87,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate slug from dealership name
       const slug = generateSlug(dealershipName);
       
-      // Set trial dates (14 days from now)
+      // Set trial dates (14 days from now, or 9999 days for testing emails)
       const trialStartsAt = new Date();
       const trialEndsAt = new Date();
-      trialEndsAt.setDate(trialEndsAt.getDate() + 14);
+      const isTestingEmail = TESTING_EMAILS.includes(email.toLowerCase());
+      trialEndsAt.setDate(trialEndsAt.getDate() + (isTestingEmail ? 9999 : 14));
       
       // Create dealership first
       const dealership = await storage.createDealership({

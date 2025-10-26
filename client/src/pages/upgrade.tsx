@@ -2,6 +2,28 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Check, Mail, Calendar } from "lucide-react";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { differenceInDays } from "date-fns";
+
+// Testing emails that bypass trial restrictions
+const TESTING_EMAILS = ['test@dealerdelight.com'];
+
+type UserData = {
+  user: {
+    id: string;
+    email: string;
+    dealershipId: string;
+  };
+  dealership: {
+    id: string;
+    name: string;
+    slug: string;
+    templateStyle: string;
+    trialStartsAt: string;
+    trialEndsAt: string;
+    subscriptionStatus: string;
+  } | null;
+};
 
 const features = [
   "Professional website templates",
@@ -16,6 +38,18 @@ const features = [
 
 export default function Upgrade() {
   const [, setLocation] = useLocation();
+
+  const { data } = useQuery<UserData>({
+    queryKey: ["/api/auth/me"],
+    retry: false,
+  });
+
+  const daysRemaining = data?.dealership 
+    ? Math.max(0, differenceInDays(new Date(data.dealership.trialEndsAt), new Date()))
+    : 0;
+
+  const isTestingEmail = data?.user ? TESTING_EMAILS.includes(data.user.email.toLowerCase()) : false;
+  const trialExpired = daysRemaining === 0;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 via-background to-primary-purple/10">
@@ -41,15 +75,27 @@ export default function Upgrade() {
 
       <main className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-block bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
-            <Calendar className="inline h-4 w-4 mr-2" />
-            Trial Period Ended
-          </div>
+          {trialExpired && !isTestingEmail ? (
+            <div className="inline-block bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <Calendar className="inline h-4 w-4 mr-2" />
+              Trial Period Ended
+            </div>
+          ) : (
+            <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <Calendar className="inline h-4 w-4 mr-2" />
+              {daysRemaining} Days Remaining in Trial
+            </div>
+          )}
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text-blue-purple">Upgrade to Continue</span>
+            <span className="gradient-text-blue-purple">
+              {trialExpired && !isTestingEmail ? "Upgrade to Continue" : "Upgrade Your Plan"}
+            </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Your 14-day trial has ended. Upgrade to the full version to keep your dealership website live and continue growing your business.
+            {trialExpired && !isTestingEmail 
+              ? "Your 14-day trial has ended. Upgrade to the full version to keep your dealership website live and continue growing your business."
+              : "Ready to unlock the full potential of DealerDelight? Upgrade to our premium plan and take your dealership to the next level."
+            }
           </p>
         </div>
 

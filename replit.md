@@ -22,7 +22,7 @@ The backend utilizes Express.js with TypeScript and Node.js, employing an ESM mo
 
 The platform uses Drizzle ORM configured for PostgreSQL, targeting Neon serverless PostgreSQL for production. It employs a schema-first approach with TypeScript type inference and a migration system via Drizzle Kit. The current schema includes `users` for authentication, `dealerships` for managing trial and subscription statuses, and `leads` for CRM functionality.
 
-**Automatic Migrations:** The server automatically runs database migrations on startup (`server/migrate.ts`). This ensures that production deployments always have the correct database schema. The migration runner gracefully handles cases where tables already exist (development) and only creates missing tables (fresh production deploys).
+**Database Schema Management:** The platform uses `drizzle-kit push` to sync the database schema. Before first deployment, run `npm run db:push` to create the necessary tables. The server verifies database connectivity on startup (`server/migrate.ts`) but does not run migrations automatically - schema changes are applied via `drizzle-kit push` command.
 
 ### Authentication and Authorization
 

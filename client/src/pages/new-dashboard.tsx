@@ -127,7 +127,7 @@ export default function Dashboard() {
       {/* Welcome Header */}
       <div>
         <h2 className="text-3xl font-bold mb-2" data-testid="text-welcome">
-          Welcome back, {dealership?.name || "Dealer"}! 👋
+          Welcome back, {dealership?.name || "Dealer"}!
         </h2>
         <p className="text-muted-foreground">
           Here's everything you need to get your dealership online
@@ -186,7 +186,7 @@ export default function Dashboard() {
           
           <div className="space-y-3">
             {setupTasks.map((task) => (
-              <div key={task.id} className="flex items-center gap-3">
+              <div key={task.id} className="flex items-center gap-3" data-testid={`task-${task.id}`}>
                 {task.completed ? (
                   <div className="rounded-full bg-primary p-1">
                     <CheckCircle2 className="h-4 w-4 text-primary-foreground" />
@@ -257,7 +257,7 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" variant={hasSelectedTemplate ? "outline" : "default"}>
+            <Button className="w-full" variant={hasSelectedTemplate ? "outline" : "default"} data-testid="button-customize-website">
               {hasSelectedTemplate ? "Change Template" : "Choose Template"}
             </Button>
           </CardContent>
@@ -277,7 +277,7 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" variant="outline" disabled>
+            <Button className="w-full" variant="outline" disabled data-testid="button-add-vehicles">
               Coming in Phase 2
             </Button>
           </CardContent>
@@ -297,7 +297,7 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" variant="outline" disabled>
+            <Button className="w-full" variant="outline" disabled data-testid="button-manage-leads">
               Coming in Phase 2
             </Button>
           </CardContent>

@@ -93,11 +93,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const isTestingEmail = TESTING_EMAILS.includes(email.toLowerCase());
       trialEndsAt.setDate(trialEndsAt.getDate() + (isTestingEmail ? 9999 : 14));
       
-      // Create dealership first
+      // Create dealership first (no default template - user must choose)
       const dealership = await storage.createDealership({
         name: dealershipName,
         slug,
-        templateStyle: 'classic',
+        templateStyle: '',
         trialStartsAt,
         trialEndsAt,
         subscriptionStatus: 'trial',

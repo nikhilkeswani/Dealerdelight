@@ -89,7 +89,7 @@ export default function Dashboard() {
     : 0;
 
   const totalTrialDays = dealership
-    ? differenceInDays(new Date(dealership.trialEndsAt), new Date(dealership.trialStartsAt))
+    ? Math.max(1, differenceInDays(new Date(dealership.trialEndsAt), new Date(dealership.trialStartsAt)))
     : 14;
 
   const trialProgress = Math.max(0, Math.min(100, ((totalTrialDays - daysRemaining) / totalTrialDays) * 100));
@@ -99,7 +99,7 @@ export default function Dashboard() {
   const setupTasks = [
     { id: 'account', title: 'Create account', completed: true },
     { id: 'template', title: 'Choose template', completed: hasSelectedTemplate },
-    { id: 'preview', title: 'Preview website', completed: false },
+    { id: 'preview', title: 'Preview website (coming soon)', completed: false },
   ];
   const completedTasks = setupTasks.filter(t => t.completed).length;
   const setupProgress = (completedTasks / setupTasks.length) * 100;

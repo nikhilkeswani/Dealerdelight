@@ -338,69 +338,134 @@ export default function Dashboard() {
         </Card>
       )}
 
-      {/* Quick Actions Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card 
-          className="hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5 border border-border"
-          onClick={() => setLocation("/website")} 
-          data-testid="card-customize-website"
-        >
-          <CardHeader className="pb-3">
-            <div className="bg-primary/20 rounded-xl p-4 w-fit mb-3">
-              <Palette className="h-7 w-7 text-primary" />
-            </div>
-            <CardTitle className="text-xl">Customize Website</CardTitle>
-            <CardDescription className="text-base">
-              {hasSelectedTemplate ? "Change your template or customize branding" : "Choose your template and branding"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button className="w-full" variant={hasSelectedTemplate ? "outline" : "default"} data-testid="button-customize-website">
-              {hasSelectedTemplate ? "Customize" : "Get Started"}
-            </Button>
-          </CardContent>
-        </Card>
+      {/* Next Action - Progressive Reveal */}
+      {!isSetupComplete && (
+        <>
+          {/* Business Details Action (show after template selected) */}
+          {hasSelectedTemplate && !hasBusinessDetails && (
+            <Card 
+              className="border-2 border-primary/30 hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5"
+              onClick={() => setLocation("/business-details")}
+              data-testid="card-add-business-details"
+            >
+              <CardHeader className="text-center pb-4">
+                <div className="flex justify-center mb-4">
+                  <div className="bg-primary/10 rounded-2xl p-6">
+                    <Package className="h-12 w-12 text-primary" />
+                  </div>
+                </div>
+                <CardTitle className="text-3xl font-bold gradient-text-blue-purple">Add Business Details</CardTitle>
+                <CardDescription className="text-lg">
+                  Let customers know where to find you and how to contact you
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <Button size="lg" className="w-full max-w-md text-lg font-semibold gradient-bg" data-testid="button-add-business-details">
+                  Add Details
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </CardContent>
+            </Card>
+          )}
 
-        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-accent/5 to-primary/5 border border-border" data-testid="card-add-vehicles">
-          <CardHeader className="pb-3">
-            <div className="bg-accent/20 rounded-xl p-4 w-fit mb-3">
-              <Package className="h-7 w-7 text-accent" />
-            </div>
-            <CardTitle className="text-xl flex items-center gap-2">
-              Add Vehicles
-              <Badge variant="secondary" className="text-xs">Soon</Badge>
-            </CardTitle>
-            <CardDescription className="text-base">
-              Upload your inventory to showcase online
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button className="w-full" variant="outline" disabled data-testid="button-add-vehicles">
-              Coming in Phase 2
-            </Button>
-          </CardContent>
-        </Card>
+          {/* Logo Upload Action (show after business details complete) */}
+          {hasSelectedTemplate && hasBusinessDetails && !hasLogo && (
+            <Card 
+              className="border-2 border-primary/30 hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5"
+              onClick={() => setLocation("/upload-logo")}
+              data-testid="card-upload-logo"
+            >
+              <CardHeader className="text-center pb-4">
+                <div className="flex justify-center mb-4">
+                  <div className="bg-primary/10 rounded-2xl p-6">
+                    <Sparkles className="h-12 w-12 text-primary" />
+                  </div>
+                </div>
+                <CardTitle className="text-3xl font-bold gradient-text-blue-purple">Upload Your Logo</CardTitle>
+                <CardDescription className="text-lg">
+                  Make your website stand out with your dealership logo
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <Button size="lg" className="w-full max-w-md text-lg font-semibold gradient-bg" data-testid="button-upload-logo">
+                  Add Logo
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </CardContent>
+            </Card>
+          )}
 
-        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-success/5 to-accent/5 border border-border" data-testid="card-manage-leads">
-          <CardHeader className="pb-3">
-            <div className="bg-success/20 rounded-xl p-4 w-fit mb-3">
-              <TrendingUp className="h-7 w-7 text-success" />
-            </div>
-            <CardTitle className="text-xl flex items-center gap-2">
-              Manage Leads
-              <Badge variant="secondary" className="text-xs">Soon</Badge>
-            </CardTitle>
-            <CardDescription className="text-base">
-              Track customer inquiries and sales
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button className="w-full" variant="outline" disabled data-testid="button-manage-leads">
-              Coming in Phase 2
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+          {/* Add Vehicle Action (show after logo uploaded) */}
+          {hasSelectedTemplate && hasBusinessDetails && hasLogo && !hasVehicle && (
+            <Card 
+              className="border-2 border-primary/30 hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5"
+              onClick={() => setLocation("/add-vehicle")}
+              data-testid="card-add-first-vehicle"
+            >
+              <CardHeader className="text-center pb-4">
+                <div className="flex justify-center mb-4">
+                  <div className="bg-primary/10 rounded-2xl p-6">
+                    <Package className="h-12 w-12 text-primary" />
+                  </div>
+                </div>
+                <CardTitle className="text-3xl font-bold gradient-text-blue-purple">Add Your First Vehicle</CardTitle>
+                <CardDescription className="text-lg">
+                  Start building your inventory with your first vehicle listing
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <Button size="lg" className="w-full max-w-md text-lg font-semibold gradient-bg" data-testid="button-add-first-vehicle">
+                  Add Vehicle
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </>
+      )}
+
+      {/* Quick Actions Grid - Only show template selection if available */}
+      {hasSelectedTemplate && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card 
+            className="hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5 border border-border"
+            onClick={() => setLocation("/website")} 
+            data-testid="card-customize-website"
+          >
+            <CardHeader className="pb-3">
+              <div className="bg-primary/20 rounded-xl p-4 w-fit mb-3">
+                <Palette className="h-7 w-7 text-primary" />
+              </div>
+              <CardTitle className="text-xl">Customize Website</CardTitle>
+              <CardDescription className="text-base">
+                Change your template or customize branding
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full" variant="outline" data-testid="button-customize-website">
+                Customize
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="hover-elevate cursor-pointer transition-all bg-gradient-to-br from-success/5 to-accent/5 border border-border" onClick={() => setLocation("/billing")} data-testid="card-upgrade-plan">
+            <CardHeader className="pb-3">
+              <div className="bg-success/20 rounded-xl p-4 w-fit mb-3">
+                <TrendingUp className="h-7 w-7 text-success" />
+              </div>
+              <CardTitle className="text-xl">Upgrade Plan</CardTitle>
+              <CardDescription className="text-base">
+                Convert to paid plan and unlock all features
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full" variant="outline" data-testid="button-upgrade-plan">
+                View Plans
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       {/* Trial Status Summary */}
       {dealership && (

@@ -18,6 +18,7 @@ import Settings from "@/pages/settings";
 import Billing from "@/pages/billing";
 import BusinessDetails from "@/pages/business-details";
 import AddVehicle from "@/pages/add-vehicle";
+import UploadLogo from "@/pages/upload-logo";
 import NotFound from "@/pages/not-found";
 
 function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
@@ -78,6 +79,9 @@ function Router() {
       </Route>
       <Route path="/add-vehicle">
         {() => <AuthenticatedRoute component={AddVehicle} />}
+      </Route>
+      <Route path="/upload-logo">
+        {() => <AuthenticatedRoute component={UploadLogo} />}
       </Route>
       <Route component={NotFound} />
     </Switch>

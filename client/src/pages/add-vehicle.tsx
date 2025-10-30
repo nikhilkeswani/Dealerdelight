@@ -35,10 +35,9 @@ export default function AddVehicle() {
     defaultValues: {
       title: "",
       price: "",
-      year: new Date().getFullYear(),
+      year: new Date().getFullYear().toString(),
       make: "",
       model: "",
-      description: "",
       imageUrl: "",
     },
   });
@@ -146,10 +145,8 @@ export default function AddVehicle() {
                         <FormLabel>Year</FormLabel>
                         <FormControl>
                           <Input
-                            type="number"
                             placeholder="2020"
                             {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value))}
                             data-testid="input-year"
                           />
                         </FormControl>
@@ -223,26 +220,8 @@ export default function AddVehicle() {
                         <Input
                           placeholder="https://example.com/car-image.jpg"
                           {...field}
+                          value={field.value || ""}
                           data-testid="input-image"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="description"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Description (optional)</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Describe the vehicle's features, condition, mileage, etc."
-                          {...field}
-                          rows={4}
-                          data-testid="input-description"
                         />
                       </FormControl>
                       <FormMessage />

@@ -1,7 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema, insertUserSchema } from "@shared/schema";
+import { insertLeadSchema, insertUserSchema, insertBusinessDetailsSchema, insertVehicleSchema } from "@shared/schema";
 import { sendLeadNotification, sendWelcomeEmail } from "./email";
 import { randomBytes } from "crypto";
 import bcrypt from "bcrypt";
@@ -207,6 +207,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const dealership = user.dealershipId ? await storage.getDealership(user.dealershipId) : null;
+      const vehicleCount = dealership ? await storage.getVehicleCount(dealership.id) : 0;
       
       res.json({
         user: {
@@ -214,7 +215,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           email: user.email,
           dealershipId: user.dealershipId,
         },
-        dealership
+        dealership,
+        vehicleCount
       });
     } catch (error) {
       console.error("Get current user error:", error);
@@ -281,6 +283,100 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating dealership:", error);
       res.status(500).json({ error: "Failed to update dealership" });
+    }
+  });
+
+  // PATCH /api/dealerships/:id/business-details - Update business details
+  app.patch("/api/dealerships/:id/business-details", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const dealershipId = req.params.id;
+      
+      // Get user to verify ownership
+      const user = await storage.getUser(userId);
+      if (!user || user.dealershipId !== dealershipId) {
+        return res.status(403).json({ error: "Forbidden: You don't own this dealership" });
+      }
+      
+      // Validate business details
+      const validatedData = insertBusinessDetailsSchema.parse(req.body);
+      
+      // Update dealership with business details
+      const dealership = await storage.updateDealership(dealershipId, validatedData);
+      res.json(dealership);
+    } catch (error) {
+      console.error("Error updating business details:", error);
+      res.status(400).json({ 
+        error: error instanceof Error ? error.message : "Failed to update business details" 
+      });
+    }
+  });
+
+  // PATCH /api/dealerships/:id/logo - Update dealership logo
+  app.patch("/api/dealerships/:id/logo", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const dealershipId = req.params.id;
+      const { logoUrl } = req.body;
+      
+      // Get user to verify ownership
+      const user = await storage.getUser(userId);
+      if (!user || user.dealershipId !== dealershipId) {
+        return res.status(403).json({ error: "Forbidden: You don't own this dealership" });
+      }
+      
+      // Update dealership with logo
+      const dealership = await storage.updateDealership(dealershipId, { logoUrl });
+      res.json(dealership);
+    } catch (error) {
+      console.error("Error updating logo:", error);
+      res.status(500).json({ error: "Failed to update logo" });
+    }
+  });
+
+  // POST /api/dealerships/:id/vehicles - Add a vehicle
+  app.post("/api/dealerships/:id/vehicles", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const dealershipId = req.params.id;
+      
+      // Get user to verify ownership
+      const user = await storage.getUser(userId);
+      if (!user || user.dealershipId !== dealershipId) {
+        return res.status(403).json({ error: "Forbidden: You don't own this dealership" });
+      }
+      
+      // Validate vehicle data
+      const validatedData = insertVehicleSchema.parse(req.body);
+      
+      // Create vehicle
+      const vehicle = await storage.createVehicle(dealershipId, validatedData);
+      res.json(vehicle);
+    } catch (error) {
+      console.error("Error creating vehicle:", error);
+      res.status(400).json({ 
+        error: error instanceof Error ? error.message : "Failed to create vehicle" 
+      });
+    }
+  });
+
+  // GET /api/dealerships/:id/vehicles - Get all vehicles for a dealership
+  app.get("/api/dealerships/:id/vehicles", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const dealershipId = req.params.id;
+      
+      // Get user to verify ownership
+      const user = await storage.getUser(userId);
+      if (!user || user.dealershipId !== dealershipId) {
+        return res.status(403).json({ error: "Forbidden: You don't own this dealership" });
+      }
+      
+      const vehicles = await storage.getVehiclesByDealership(dealershipId);
+      res.json(vehicles);
+    } catch (error) {
+      console.error("Error fetching vehicles:", error);
+      res.status(500).json({ error: "Failed to fetch vehicles" });
     }
   });
 

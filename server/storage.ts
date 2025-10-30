@@ -1,6 +1,6 @@
-import { users, leads, dealerships, type User, type InsertUser, type Lead, type InsertLead, type Dealership, type InsertDealership } from "@shared/schema";
+import { users, leads, dealerships, vehicles, type User, type InsertUser, type Lead, type InsertLead, type Dealership, type InsertDealership, type Vehicle, type InsertVehicle } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, count } from "drizzle-orm";
 
 // Referenced integration: blueprint:javascript_database
 export interface IStorage {
@@ -15,6 +15,9 @@ export interface IStorage {
   createLead(lead: InsertLead): Promise<Lead>;
   getLeads(): Promise<Lead[]>;
   getLead(id: string): Promise<Lead | undefined>;
+  createVehicle(dealershipId: string, vehicle: InsertVehicle): Promise<Vehicle>;
+  getVehiclesByDealership(dealershipId: string): Promise<Vehicle[]>;
+  getVehicleCount(dealershipId: string): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -86,6 +89,26 @@ export class DatabaseStorage implements IStorage {
   async getLead(id: string): Promise<Lead | undefined> {
     const [lead] = await db.select().from(leads).where(eq(leads.id, id));
     return lead || undefined;
+  }
+
+  async createVehicle(dealershipId: string, vehicleData: InsertVehicle): Promise<Vehicle> {
+    const [vehicle] = await db
+      .insert(vehicles)
+      .values({ ...vehicleData, dealershipId })
+      .returning();
+    return vehicle;
+  }
+
+  async getVehiclesByDealership(dealershipId: string): Promise<Vehicle[]> {
+    return await db.select().from(vehicles).where(eq(vehicles.dealershipId, dealershipId)).orderBy(desc(vehicles.createdAt));
+  }
+
+  async getVehicleCount(dealershipId: string): Promise<number> {
+    const result = await db
+      .select({ count: count() })
+      .from(vehicles)
+      .where(eq(vehicles.dealershipId, dealershipId));
+    return result[0]?.count || 0;
   }
 }
 

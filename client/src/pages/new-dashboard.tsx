@@ -35,10 +35,16 @@ type UserData = {
     name: string;
     slug: string;
     templateStyle: string;
+    address: string | null;
+    phone: string | null;
+    hours: string | null;
+    about: string | null;
+    logoUrl: string | null;
     trialStartsAt: string;
     trialEndsAt: string;
     subscriptionStatus: string;
   } | null;
+  vehicleCount: number;
 };
 
 export default function Dashboard() {
@@ -95,12 +101,18 @@ export default function Dashboard() {
 
   const trialProgress = Math.max(0, Math.min(100, ((totalTrialDays - daysRemaining) / totalTrialDays) * 100));
 
-  // Calculate setup completion
+  // Calculate setup completion - 7 real steps
   const hasSelectedTemplate = dealership?.templateStyle && dealership.templateStyle !== '';
+  const hasBusinessDetails = dealership?.address && dealership?.phone && dealership?.hours && dealership?.about;
+  const hasLogo = dealership?.logoUrl && dealership.logoUrl !== '';
+  const hasVehicle = (data?.vehicleCount || 0) > 0;
+  
   const setupTasks = [
     { id: 'account', title: 'Create your account', completed: true, icon: CheckCircle2 },
     { id: 'template', title: 'Choose a template', completed: hasSelectedTemplate, icon: Palette },
-    { id: 'preview', title: 'Preview your website (coming soon)', completed: false, icon: Rocket },
+    { id: 'business', title: 'Add business details', completed: hasBusinessDetails, icon: Package },
+    { id: 'logo', title: 'Upload your logo', completed: hasLogo, icon: Sparkles },
+    { id: 'vehicle', title: 'Add your first vehicle', completed: hasVehicle, icon: Package },
   ];
   const completedTasks = setupTasks.filter(t => t.completed).length;
   const setupProgress = (completedTasks / setupTasks.length) * 100;

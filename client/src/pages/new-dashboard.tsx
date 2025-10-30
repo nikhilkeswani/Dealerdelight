@@ -164,10 +164,9 @@ export default function Dashboard() {
       )}
 
       {/* Setup Progress Hero */}
-      <Card className="bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 border-2 border-primary/20">
+      <Card className="bg-gradient-to-br from-primary/5 to-primary-purple/5 border border-border">
         <CardHeader className="text-center pb-6">
-          <CardTitle className="text-3xl font-bold flex items-center justify-center gap-3">
-            <Sparkles className="h-8 w-8 text-yellow-500" />
+          <CardTitle className="text-3xl font-bold gradient-text-blue-purple">
             Your Setup Progress
           </CardTitle>
           <CardDescription className="text-lg">
@@ -187,16 +186,16 @@ export default function Dashboard() {
                   cy="96"
                   r="88"
                   stroke="currentColor"
-                  strokeWidth="12"
+                  strokeWidth="8"
                   fill="none"
-                  className="text-muted"
+                  className="text-muted/30"
                 />
                 <circle
                   cx="96"
                   cy="96"
                   r="88"
                   stroke="url(#gradient)"
-                  strokeWidth="12"
+                  strokeWidth="8"
                   fill="none"
                   strokeDasharray={`${2 * Math.PI * 88}`}
                   strokeDashoffset={`${2 * Math.PI * 88 * (1 - setupProgress / 100)}`}
@@ -205,9 +204,8 @@ export default function Dashboard() {
                 />
                 <defs>
                   <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#3b82f6" />
-                    <stop offset="50%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#ec4899" />
+                    <stop offset="0%" stopColor="hsl(var(--primary))" />
+                    <stop offset="100%" stopColor="hsl(var(--primary-purple))" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -229,18 +227,18 @@ export default function Dashboard() {
                   key={task.id} 
                   className={`flex items-center gap-4 p-4 rounded-lg transition-all ${
                     task.completed 
-                      ? 'bg-green-500/10 border border-green-500/30' 
-                      : 'bg-muted/50 border border-transparent'
+                      ? 'bg-success/5 border border-success/20' 
+                      : 'bg-card border border-border'
                   }`}
                   data-testid={`task-${task.id}`}
                 >
                   <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
                     task.completed 
-                      ? 'bg-gradient-to-br from-green-400 to-green-600' 
-                      : 'bg-muted'
+                      ? 'bg-success/20' 
+                      : 'bg-muted/50'
                   }`}>
                     {task.completed ? (
-                      <CheckCircle2 className="h-5 w-5 text-white" />
+                      <CheckCircle2 className="h-5 w-5 text-success" />
                     ) : (
                       <span className="text-sm font-bold text-muted-foreground">{index + 1}</span>
                     )}
@@ -262,9 +260,9 @@ export default function Dashboard() {
 
       {/* Website URL - Only show when setup is complete */}
       {isSetupComplete && (
-        <Card className="border-2 border-green-500/30 bg-gradient-to-br from-green-500/10 to-emerald-500/10">
+        <Card className="border border-success/20 bg-gradient-to-br from-success/5 to-success/10">
           <CardHeader className="text-center">
-            <CardTitle className="flex items-center justify-center gap-2 text-3xl text-green-600">
+            <CardTitle className="flex items-center justify-center gap-2 text-3xl text-success">
               <Rocket className="h-8 w-8" />
               Your Website is Live!
             </CardTitle>
@@ -304,23 +302,23 @@ export default function Dashboard() {
       {/* Primary Action - Choose Template (only if not selected) */}
       {!hasSelectedTemplate && (
         <Card 
-          className="border-2 border-primary hover-elevate cursor-pointer transition-all bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5"
+          className="border-2 border-primary/30 hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5"
           onClick={() => setLocation("/website")}
           data-testid="card-choose-template-primary"
         >
           <CardHeader className="text-center pb-4">
             <div className="flex justify-center mb-4">
-              <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-6 shadow-lg">
-                <Palette className="h-12 w-12 text-white" />
+              <div className="bg-primary/10 rounded-2xl p-6">
+                <Palette className="h-12 w-12 text-primary" />
               </div>
             </div>
-            <CardTitle className="text-3xl font-bold">Choose Your Template</CardTitle>
+            <CardTitle className="text-3xl font-bold gradient-text-blue-purple">Choose Your Template</CardTitle>
             <CardDescription className="text-lg">
               Pick a stunning design that represents your dealership
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
-            <Button size="lg" className="w-full max-w-md text-lg font-semibold" data-testid="button-choose-template-primary">
+            <Button size="lg" className="w-full max-w-md text-lg font-semibold gradient-bg" data-testid="button-choose-template-primary">
               Browse Templates
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
@@ -331,13 +329,13 @@ export default function Dashboard() {
       {/* Quick Actions Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card 
-          className="hover-elevate cursor-pointer transition-all bg-gradient-to-br from-violet-500/10 to-purple-500/10 border border-violet-200 dark:border-violet-800"
+          className="hover-elevate cursor-pointer transition-all bg-gradient-to-br from-primary/5 to-primary-purple/5 border border-border"
           onClick={() => setLocation("/website")} 
           data-testid="card-customize-website"
         >
           <CardHeader className="pb-3">
-            <div className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl p-4 w-fit mb-3 shadow-md">
-              <Palette className="h-7 w-7 text-white" />
+            <div className="bg-primary/20 rounded-xl p-4 w-fit mb-3">
+              <Palette className="h-7 w-7 text-primary" />
             </div>
             <CardTitle className="text-xl">Customize Website</CardTitle>
             <CardDescription className="text-base">
@@ -351,14 +349,14 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-200 dark:border-blue-800" data-testid="card-add-vehicles">
+        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-accent/5 to-primary/5 border border-border" data-testid="card-add-vehicles">
           <CardHeader className="pb-3">
-            <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl p-4 w-fit mb-3 shadow-md">
-              <Package className="h-7 w-7 text-white" />
+            <div className="bg-accent/20 rounded-xl p-4 w-fit mb-3">
+              <Package className="h-7 w-7 text-accent" />
             </div>
             <CardTitle className="text-xl flex items-center gap-2">
               Add Vehicles
-              <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">Soon</Badge>
+              <Badge variant="secondary" className="text-xs">Soon</Badge>
             </CardTitle>
             <CardDescription className="text-base">
               Upload your inventory to showcase online
@@ -371,14 +369,14 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-200 dark:border-emerald-800" data-testid="card-manage-leads">
+        <Card className="hover-elevate cursor-pointer transition-all opacity-75 bg-gradient-to-br from-success/5 to-accent/5 border border-border" data-testid="card-manage-leads">
           <CardHeader className="pb-3">
-            <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl p-4 w-fit mb-3 shadow-md">
-              <TrendingUp className="h-7 w-7 text-white" />
+            <div className="bg-success/20 rounded-xl p-4 w-fit mb-3">
+              <TrendingUp className="h-7 w-7 text-success" />
             </div>
             <CardTitle className="text-xl flex items-center gap-2">
               Manage Leads
-              <Badge variant="secondary" className="text-xs bg-emerald-100 text-emerald-700">Soon</Badge>
+              <Badge variant="secondary" className="text-xs">Soon</Badge>
             </CardTitle>
             <CardDescription className="text-base">
               Track customer inquiries and sales
@@ -394,10 +392,10 @@ export default function Dashboard() {
 
       {/* Trial Status Summary */}
       {dealership && (
-        <Card className="bg-gradient-to-br from-amber-500/5 to-orange-500/5">
+        <Card className="bg-card border border-border">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
-              <Clock className="h-6 w-6 text-amber-600" />
+              <Clock className="h-6 w-6 text-primary" />
               Trial Information
             </CardTitle>
           </CardHeader>

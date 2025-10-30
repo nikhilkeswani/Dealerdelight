@@ -44,10 +44,8 @@ export default function BusinessDetails() {
     mutationFn: async (values: BusinessDetailsFormData) => {
       if (!dealership?.id) throw new Error("No dealership found");
       
-      return await apiRequest(`/api/dealerships/${dealership.id}/business-details`, {
-        method: "PATCH",
-        body: JSON.stringify(values),
-      });
+      const response = await apiRequest("PATCH", `/api/dealerships/${dealership.id}/business-details`, values);
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });

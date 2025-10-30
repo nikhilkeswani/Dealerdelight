@@ -43,10 +43,8 @@ export default function UploadLogo() {
     mutationFn: async (values: LogoFormData) => {
       if (!dealership?.id) throw new Error("No dealership found");
       
-      return await apiRequest(`/api/dealerships/${dealership.id}/logo`, {
-        method: "PATCH",
-        body: JSON.stringify(values),
-      });
+      const response = await apiRequest("PATCH", `/api/dealerships/${dealership.id}/logo`, values);
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });

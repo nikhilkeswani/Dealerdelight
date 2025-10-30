@@ -46,10 +46,8 @@ export default function AddVehicle() {
     mutationFn: async (values: VehicleFormData) => {
       if (!dealership?.id) throw new Error("No dealership found");
       
-      return await apiRequest(`/api/dealerships/${dealership.id}/vehicles`, {
-        method: "POST",
-        body: JSON.stringify(values),
-      });
+      const response = await apiRequest("POST", `/api/dealerships/${dealership.id}/vehicles`, values);
+      return await response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });

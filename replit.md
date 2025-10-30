@@ -32,6 +32,24 @@ Authentication is token-based, using bcrypt for password hashing and in-memory s
 
 A central feature is the "Instant Preview Generator," an interactive frontend component that allows users to instantly visualize their dealership website by typing in their dealership name. This feature provides a real-time mock-up with a sanitized domain URL, branded header, sample inventory, and a CTA to the signup form, creating an immediate "aha moment" without backend interaction.
 
+### Onboarding System
+
+The platform implements **honest progress tracking** with a 5-step onboarding flow (20% per step):
+1. **Account Creation (20%)** - User signs up with email/password
+2. **Template Selection (40%)** - User selects website template from gallery
+3. **Business Details (60%)** - User provides dealership info (address, phone, hours, about)
+4. **Logo Upload (80%)** - User adds dealership logo URL
+5. **First Vehicle (100%)** - User adds their first vehicle to inventory
+
+**Progressive Reveal UX:** The dashboard uses progressive disclosure, showing only the next available action instead of grayed-out "coming soon" cards. This reduces friction and guides users naturally through setup. The website URL is only revealed at 100% completion.
+
+**Key Implementation Details:**
+- Progress calculated server-side based on actual completion fields
+- Each step has dedicated form page with validation
+- Dashboard cards unlock sequentially as steps complete
+- `apiRequest` function includes authentication headers for all mutations
+- `getQueryFn` normalizes URLs to prevent double-slash issues with hierarchical query keys
+
 ## External Dependencies
 
 ### Third-Party Services

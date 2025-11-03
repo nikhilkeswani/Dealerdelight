@@ -11,9 +11,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, ArrowLeft } from "lucide-react";
+import { FileUploader } from "@/components/FileUploader";
 
 const logoSchema = z.object({
-  logoUrl: z.string().url("Please enter a valid URL"),
+  logoUrl: z.string().url("Please enter a valid URL").optional().or(z.literal("")),
 });
 
 type LogoFormData = z.infer<typeof logoSchema>;
@@ -107,10 +108,67 @@ export default function UploadLogo() {
           <CardHeader>
             <CardTitle>Logo Image</CardTitle>
             <CardDescription>
-              Enter the URL of your logo image. For best results, use a square or horizontal logo.
+              Upload a file or provide a URL to your logo image. For best results, use a square or horizontal logo.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
+            {/* Current Logo */}
+            {dealership?.logoUrl && (
+              <div>
+                <label className="text-sm font-medium mb-2 block">Current Logo</label>
+                <div className="flex items-center justify-center p-6 bg-muted rounded-lg">
+                  <img 
+                    src={dealership.logoUrl} 
+                    alt="Current logo" 
+                    className="max-h-32 object-contain"
+                    data-testid="img-current-logo"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* File Upload Option */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">Upload New Logo</label>
+              <FileUploader
+                accept="image/*"
+                maxSize={5 * 1024 * 1024}
+                onGetUploadUrl={async () => {
+                  const response = await apiRequest("POST", "/api/objects/upload");
+                  const data = await response.json();
+                  return data.uploadURL;
+                }}
+                onUploadComplete={async (uploadUrl) => {
+                  try {
+                    await apiRequest("PATCH", "/api/dealership/logo/upload", { logoUrl: uploadUrl });
+                    queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+                    toast({
+                      title: "Logo updated",
+                      description: "Your dealership logo has been saved.",
+                    });
+                    setLocation("/dashboard");
+                  } catch (error) {
+                    toast({
+                      title: "Error",
+                      description: "Failed to save logo",
+                      variant: "destructive",
+                    });
+                    throw error;
+                  }
+                }}
+              />
+            </div>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">Or use URL</span>
+              </div>
+            </div>
+
+            {/* URL Option */}
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -123,29 +181,13 @@ export default function UploadLogo() {
                         <Input
                           placeholder="https://example.com/logo.png"
                           {...field}
-                          data-testid="input-logo"
+                          data-testid="input-logo-url"
                         />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-
-                {form.watch("logoUrl") && (
-                  <div className="rounded-md border p-6 bg-muted/30">
-                    <p className="text-sm text-muted-foreground mb-3">Preview:</p>
-                    <div className="flex items-center justify-center bg-white dark:bg-gray-950 rounded-md p-6">
-                      <img 
-                        src={form.watch("logoUrl")} 
-                        alt="Logo preview" 
-                        className="max-h-24 max-w-full object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
 
                 <div className="flex gap-3 justify-end">
                   <Button

@@ -5,6 +5,7 @@ import { insertLeadSchema, insertUserSchema, insertBusinessDetailsSchema, insert
 import { sendLeadNotification, sendWelcomeEmail } from "./email";
 import { randomBytes } from "crypto";
 import bcrypt from "bcrypt";
+import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 
 // Simple in-memory session storage (in production, use Redis or database)
 const sessions = new Set<string>();
@@ -331,6 +332,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating logo:", error);
       res.status(500).json({ error: "Failed to update logo" });
+    }
+  });
+
+  // POST /api/objects/upload - Get presigned URL for uploading files
+  app.post("/api/objects/upload", requireAuth, async (req, res) => {
+    try {
+      // Note: File validation happens server-side after upload in the save endpoint
+      const objectStorageService = new ObjectStorageService();
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      res.json({ uploadURL });
+    } catch (error) {
+      console.error("Error getting upload URL:", error);
+      res.status(500).json({ error: "Failed to get upload URL" });
+    }
+  });
+
+  // PATCH /api/dealership/logo/upload - Save uploaded logo with ACL and validation
+  app.patch("/api/dealership/logo/upload", requireAuth, async (req, res) => {
+    try {
+      const userId = (req as any).userId;
+      const { logoUrl } = req.body;
+      
+      if (!logoUrl) {
+        return res.status(400).json({ error: "logoUrl is required" });
+      }
+      
+      // Get user's dealership
+      const user = await storage.getUser(userId);
+      if (!user || !user.dealershipId) {
+        return res.status(403).json({ error: "User does not have a dealership" });
+      }
+      
+      const objectStorageService = new ObjectStorageService();
+      
+      // Server-side validation: Verify file exists and check metadata
+      try {
+        const objectFile = await objectStorageService.getObjectEntityFile(
+          objectStorageService.normalizeObjectEntityPath(logoUrl)
+        );
+        
+        const [metadata] = await objectFile.getMetadata();
+        const contentType = metadata.contentType || '';
+        const fileSize = Number(metadata.size) || 0;
+        
+        // Validate content type (must be image)
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
+        if (!allowedTypes.includes(contentType.toLowerCase())) {
+          return res.status(400).json({ 
+            error: "Invalid file type. Only images (JPEG, PNG, GIF, WebP, SVG) are allowed." 
+          });
+        }
+        
+        // Validate file size (5MB max)
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        if (fileSize > maxSize) {
+          return res.status(400).json({ 
+            error: `File size exceeds maximum of ${(maxSize / 1024 / 1024).toFixed(1)}MB` 
+          });
+        }
+      } catch (validateError) {
+        console.error("File validation error:", validateError);
+        return res.status(400).json({ error: "Invalid or inaccessible file" });
+      }
+      
+      const objectPath = await objectStorageService.trySetObjectEntityAclPolicy(
+        logoUrl,
+        {
+          owner: userId,
+          visibility: "public",
+        },
+      );
+      
+      // Update dealership with new logo path
+      const dealership = await storage.updateDealership(user.dealershipId, { 
+        logoUrl: objectPath 
+      });
+      
+      res.json({
+        objectPath: objectPath,
+        dealership,
+      });
+    } catch (error) {
+      console.error("Error saving uploaded logo:", error);
+      res.status(500).json({ error: "Failed to save logo" });
+    }
+  });
+
+  // GET /objects/:objectPath(*) - Serve uploaded files
+  app.get("/objects/:objectPath(*)", async (req, res) => {
+    const objectStorageService = new ObjectStorageService();
+    try {
+      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      const canAccess = await objectStorageService.canAccessObjectEntity({
+        objectFile,
+        userId: (req as any).userId,
+      });
+      if (!canAccess) {
+        return res.sendStatus(401);
+      }
+      objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      console.error("Error accessing object:", error);
+      if (error instanceof ObjectNotFoundError) {
+        return res.sendStatus(404);
+      }
+      return res.sendStatus(500);
     }
   });
 

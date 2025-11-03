@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { User, Building2, Image, Save, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +16,7 @@ import { z } from "zod";
 import { insertBusinessDetailsSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { FileUploader } from "@/components/FileUploader";
 
 type UserData = {
   user: {
@@ -96,7 +98,8 @@ export default function Settings() {
 
   const businessMutation = useMutation({
     mutationFn: async (values: BusinessDetailsFormData) => {
-      return await apiRequest("PATCH", "/api/dealership/business-details", values);
+      if (!data?.dealership?.id) throw new Error("No dealership found");
+      return await apiRequest("PATCH", `/api/dealerships/${data.dealership.id}/business-details`, values);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
@@ -116,7 +119,8 @@ export default function Settings() {
 
   const logoMutation = useMutation({
     mutationFn: async (values: LogoFormData) => {
-      return await apiRequest("PATCH", "/api/dealership/logo", values);
+      if (!data?.dealership?.id) throw new Error("No dealership found");
+      return await apiRequest("PATCH", `/api/dealerships/${data.dealership.id}/logo`, values);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
@@ -288,23 +292,67 @@ export default function Settings() {
             <CardHeader>
               <CardTitle>Dealership Logo</CardTitle>
               <CardDescription>
-                Update your dealership logo that appears on your website
+                Upload a new logo or provide a URL to an existing image
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-6">
+              {/* Current Logo */}
+              {data.dealership?.logoUrl && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Current Logo</label>
+                  <div className="flex items-center justify-center p-6 bg-muted rounded-lg">
+                    <img 
+                      src={data.dealership.logoUrl} 
+                      alt="Current logo" 
+                      className="max-h-32 object-contain"
+                      data-testid="img-current-logo"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* File Upload Option */}
+              <div>
+                <label className="text-sm font-medium mb-2 block">Upload New Logo</label>
+                <FileUploader
+                  accept="image/*"
+                  maxSize={5 * 1024 * 1024}
+                  onGetUploadUrl={async () => {
+                    const response = await apiRequest("POST", "/api/objects/upload");
+                    const data = await response.json();
+                    return data.uploadURL;
+                  }}
+                  onUploadComplete={async (uploadUrl) => {
+                    try {
+                      await apiRequest("PATCH", "/api/dealership/logo/upload", { logoUrl: uploadUrl });
+                      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+                      toast({
+                        title: "Success",
+                        description: "Logo uploaded successfully",
+                      });
+                    } catch (error) {
+                      toast({
+                        title: "Error",
+                        description: "Failed to save logo",
+                        variant: "destructive",
+                      });
+                    }
+                  }}
+                />
+              </div>
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-card px-2 text-muted-foreground">Or use URL</span>
+                </div>
+              </div>
+
+              {/* URL Option */}
               <Form {...logoForm}>
                 <form onSubmit={logoForm.handleSubmit(onLogoSubmit)} className="space-y-6">
-                  {data.dealership?.logoUrl && (
-                    <div className="flex items-center justify-center p-6 bg-muted rounded-lg">
-                      <img 
-                        src={data.dealership.logoUrl} 
-                        alt="Current logo" 
-                        className="max-h-32 object-contain"
-                        data-testid="img-current-logo"
-                      />
-                    </div>
-                  )}
-
                   <FormField
                     control={logoForm.control}
                     name="logoUrl"
@@ -330,7 +378,7 @@ export default function Settings() {
                       data-testid="button-save-logo"
                     >
                       <Save className="w-4 h-4 mr-2" />
-                      {logoMutation.isPending ? "Saving..." : "Save Logo"}
+                      {logoMutation.isPending ? "Saving..." : "Save URL"}
                     </Button>
                   </div>
                 </form>

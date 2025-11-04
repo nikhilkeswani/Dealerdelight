@@ -47,8 +47,9 @@ export default function UploadLogo() {
       const response = await apiRequest("PATCH", `/api/dealerships/${dealership.id}/logo`, values);
       return await response.json();
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+    onSuccess: async () => {
+      // Force immediate refetch instead of just invalidating
+      await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
       toast({
         title: "Logo updated",
         description: "Your dealership logo has been saved.",
@@ -141,7 +142,8 @@ export default function UploadLogo() {
                 onUploadComplete={async (uploadUrl) => {
                   try {
                     await apiRequest("PATCH", "/api/dealership/logo/upload", { logoUrl: uploadUrl });
-                    queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+                    // Force immediate refetch instead of just invalidating
+                    await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
                     toast({
                       title: "Logo updated",
                       description: "Your dealership logo has been saved.",

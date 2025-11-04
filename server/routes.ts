@@ -320,6 +320,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const dealershipId = req.params.id;
       const { logoUrl } = req.body;
       
+      // Validate logoUrl is not empty
+      if (!logoUrl || logoUrl.trim() === '') {
+        return res.status(400).json({ error: "Logo URL is required and cannot be empty" });
+      }
+      
       // Get user to verify ownership
       const user = await storage.getUser(userId);
       if (!user || user.dealershipId !== dealershipId) {

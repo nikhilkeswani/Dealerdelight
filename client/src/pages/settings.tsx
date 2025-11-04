@@ -101,8 +101,8 @@ export default function Settings() {
       if (!data?.dealership?.id) throw new Error("No dealership found");
       return await apiRequest("PATCH", `/api/dealerships/${data.dealership.id}/business-details`, values);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
       toast({
         title: "Success",
         description: "Business details updated successfully",
@@ -122,8 +122,8 @@ export default function Settings() {
       if (!data?.dealership?.id) throw new Error("No dealership found");
       return await apiRequest("PATCH", `/api/dealerships/${data.dealership.id}/logo`, values);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
       toast({
         title: "Success",
         description: "Logo updated successfully",
@@ -325,7 +325,7 @@ export default function Settings() {
                   onUploadComplete={async (uploadUrl) => {
                     try {
                       await apiRequest("PATCH", "/api/dealership/logo/upload", { logoUrl: uploadUrl });
-                      queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+                      await queryClient.refetchQueries({ queryKey: ["/api/auth/me"] });
                       toast({
                         title: "Success",
                         description: "Logo uploaded successfully",
@@ -336,6 +336,7 @@ export default function Settings() {
                         description: "Failed to save logo",
                         variant: "destructive",
                       });
+                      throw error;
                     }
                   }}
                 />
